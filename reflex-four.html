@@ -28,7 +28,9 @@ main{width:min(100%,1180px);height:100svh;margin:auto;padding:clamp(6px,1.2vh,14
 
 header{height:28px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 4px}
 
-.brand{font-weight:950;letter-spacing:.14em;font-size:clamp(14px,2vw,19px)}.brand span{color:#65ddff}
+.brand{font-weight:950;letter-spacing:.14em;font-size:clamp(14px,2vw,19px)}
+
+.brand span{color:#65ddff}
 
 .tag{font-size:10px;color:#70ddff;border:1px solid #31566b;padding:3px 9px;border-radius:99px;letter-spacing:.12em}
 
@@ -38,7 +40,9 @@ header{height:28px;flex:none;display:flex;align-items:center;justify-content:spa
 
 .stat{background:#091522;border:1px solid #263c53;border-radius:10px;padding:4px;text-align:center}
 
-.stat small{display:block;color:var(--muted);font-size:9px;letter-spacing:.1em}.stat strong{font-size:clamp(16px,2.4vh,22px);font-variant-numeric:tabular-nums}
+.stat small{display:block;color:var(--muted);font-size:9px;letter-spacing:.1em}
+
+.stat strong{font-size:clamp(16px,2.4vh,22px);font-variant-numeric:tabular-nums}
 
 .stage{position:relative;flex:1;min-height:0;overflow:hidden;border-radius:12px;background:linear-gradient(#b9d2df,#344c5a 48%,#101c28)}
 
@@ -64,7 +68,9 @@ button:active,.pressed{background:#176184;border-color:#70e2ff;box-shadow:0 0 18
 
 button span{display:block;font-size:10px;color:#b3cada;font-weight:500;margin-top:1px}
 
-.actions{display:flex;gap:8px;flex:none}.actions button{min-height:32px;flex:1;font-size:12px}
+.actions{display:flex;gap:8px;flex:none}
+
+.actions button{min-height:32px;flex:1;font-size:12px}
 
 #start{background:linear-gradient(90deg,#087ea6,#2868b7);border:0}
 
@@ -82,7 +88,13 @@ button span{display:block;font-size:10px;color:#b3cada;font-weight:500;margin-to
 
 <main>
 
-<header><div class="brand">DOT<span>LAB</span></div><div class="tag">ARCADE / 001</div></header>
+<header>
+
+ <div class="brand">DOT<span>LAB</span></div>
+
+ <div class="tag">ARCADE / 001</div>
+
+</header>
 
 <section class="panel">
 
@@ -100,7 +112,17 @@ button span{display:block;font-size:10px;color:#b3cada;font-weight:500;margin-to
 
   <canvas id="game"></canvas>
 
-  <div id="message"><div class="box"><h2>REFLEX FOUR</h2><p>本物の3D空間で遊ぶ4レーンゲーム。<br>F / J または左右ボタンを押している間、<br>対応する球が外側のレーンへ移動。<br>離すと内側のレーンに戻ります。<br><br>スタートを押してゲーム開始！</p></div></div>
+  <div id="message">
+
+   <div class="box">
+
+    <h2>REFLEX FOUR</h2>
+
+    <p>本物の3D空間で遊ぶ4レーンゲーム。<br>F / J または左右ボタンを押している間、<br>対応する球が外側のレーンへ移動。<br>離すと内側のレーンに戻ります。<br><br>スタートを押してゲーム開始！</p>
+
+   </div>
+
+  </div>
 
  </div>
 
@@ -112,9 +134,15 @@ button span{display:block;font-size:10px;color:#b3cada;font-weight:500;margin-to
 
  </div>
 
- <div class="actions"><button id="start">ゲームスタート</button><button id="restart">リスタート</button></div>
+ <div class="actions">
 
- <p class="hint">障害物は0.5秒ごとに出現。回避で+1点、50点ごとにスピードアップ。</p>
+  <button id="start">ゲームスタート</button>
+
+  <button id="restart">リスタート</button>
+
+ </div>
+
+ <p class="hint">障害物は0.5秒ごとにランダム出現。回避で+1点、50点ごとにスピードアップ。</p>
 
 </section>
 
@@ -172,15 +200,27 @@ try{
 
  let leftMoveStartTime=0,rightMoveStartTime=0;
 
- let lastSpawn=0,sideTurn=0,raf=0,previous=0,lastLane=[-1,-1];
+ let lastSpawn=0,raf=0,previous=0;
 
- const PLAYER_Z=5.1,SPAWN_Z=-25,LANE_X=[-3,-1,1,3];
+ const PLAYER_Z=5.1;
+
+ const SPAWN_Z=-25;
+
+ const REMOVE_Z=12.5;
+
+ const COLLISION_Z=4.35;
+
+ const LANE_X=[-3,-1,1,3];
 
  const MOVE_SECONDS=.05;
 
  const mat=(color,roughness=.65,metalness=.05)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
 
- const roadMat=mat(0x303c43),lineMat=mat(0xe8f1ee,.45),redMat=mat(0xd83b32,.42,.12);
+ const roadMat=mat(0x303c43);
+
+ const lineMat=mat(0xe8f1ee,.45);
+
+ const redMat=mat(0xd83b32,.42,.12);
 
  function init3D(){
 
@@ -210,9 +250,9 @@ try{
 
    camera=new THREE.PerspectiveCamera(48,1,.1,100);
 
-   // カメラを低くして、コースを正面寄りから見られる角度に調整
+   // 斜め約30度からコースを見る
 
-   camera.position.set(0,7.0,14);
+   camera.position.set(0,12,14);
 
    camera.lookAt(0,0,-9);
 
@@ -284,15 +324,7 @@ try{
 
    const blueMat=new THREE.MeshPhysicalMaterial({
 
-    color:0x0878ff,
-
-    roughness:.22,
-
-    metalness:.08,
-
-    clearcoat:.8,
-
-    clearcoatRoughness:.15
+    color:0x0878ff,roughness:.22,metalness:.08,clearcoat:.8,clearcoatRoughness:.15
 
    });
 
@@ -320,9 +352,7 @@ try{
 
    console.error('3D INITIALIZATION ERROR:',err);
 
-   showError(
-
-    '3D起動エラー',
+   showError('3D起動エラー',
 
     'エラー名: '+(err?.name||'不明')+
 
@@ -418,17 +448,11 @@ try{
 
  }
 
+ // 4レーンのどこにでもランダムで障害物を出現させる
+
  function spawn(){
 
-  const side=sideTurn;
-
-  sideTurn=1-sideTurn;
-
-  const options=side===0?[0,1]:[2,3];
-
-  const lane=lastLane[side]===options[0]?options[1]:options[0];
-
-  lastLane[side]=lane;
+  const lane=Math.floor(Math.random()*4);
 
   const geometry=new THREE.BoxGeometry(1.48,1.45,.42);
 
@@ -452,27 +476,37 @@ try{
 
   mesh.add(edge);
 
-  obstacles.push({side,lane,mesh,counted:false});
+  obstacles.push({
+
+   lane,
+
+   mesh,
+
+   scored:false
+
+  });
+
+ }
+
+ function disposeObstacle(o){
+
+  scene.remove(o.mesh);
+
+  o.mesh.geometry.dispose();
+
+  if(o.mesh.children[0]){
+
+   o.mesh.children[0].geometry.dispose();
+
+   o.mesh.children[0].material.dispose();
+
+  }
 
  }
 
  function clearObstacles(){
 
-  for(const o of obstacles){
-
-   scene.remove(o.mesh);
-
-   o.mesh.geometry.dispose();
-
-   if(o.mesh.children[0]){
-
-    o.mesh.children[0].geometry.dispose();
-
-    o.mesh.children[0].material.dispose();
-
-   }
-
-  }
+  for(const o of obstacles)disposeObstacle(o);
 
   obstacles=[];
 
@@ -491,16 +525,6 @@ try{
   score=0;
 
   level=1;
-
-  sideTurn=0;
-
-  lastLane=[
-
-   Math.random()<.5?0:1,
-
-   Math.random()<.5?2:3
-
-  ];
 
   leftHeld=rightHeld=false;
 
@@ -562,8 +586,6 @@ try{
 
   }
 
-  // 押した瞬間から50ミリ秒で目標位置まで直線移動
-
   const leftT=Math.min(1,(now-leftMoveStartTime)/(MOVE_SECONDS*1000));
 
   const rightT=Math.min(1,(now-rightMoveStartTime)/(MOVE_SECONDS*1000));
@@ -586,11 +608,21 @@ try{
 
    o.mesh.scale.setScalar(scale);
 
-   if(!o.counted&&o.mesh.position.z>=PLAYER_Z-.7){
+   // 衝突判定はボール付近で1回だけ行う
 
-    o.counted=true;
+   if(!o.scored&&o.mesh.position.z>=COLLISION_Z){
 
-    const playerLane=o.side===0?(leftHeld?0:1):(rightHeld?3:2);
+    o.scored=true;
+
+    // それぞれのレーンに対応する球の位置を判定
+
+    const playerLaneX=o.lane<2?leftX:rightX;
+
+    const playerLane=o.lane<2
+
+      ?(playerLaneX<-2?0:1)
+
+      :(playerLaneX>2?3:2);
 
     if(o.lane===playerLane){
 
@@ -612,23 +644,19 @@ try{
 
   }
 
-  const gone=obstacles.filter(o=>o.counted);
+  // ボールの位置を通過しただけでは消さず、コースの手前端で削除
 
-  for(const o of gone){
+  for(let i=obstacles.length-1;i>=0;i--){
 
-   scene.remove(o.mesh);
+   const o=obstacles[i];
 
-   o.mesh.geometry.dispose();
+   if(o.mesh.position.z>=REMOVE_Z){
 
-   if(o.mesh.children[0]){
+    disposeObstacle(o);
 
-    o.mesh.children[0].geometry.dispose();
-
-    o.mesh.children[0].material.dispose();
+    obstacles.splice(i,1);
 
    }
-
-   obstacles.splice(obstacles.indexOf(o),1);
 
   }
 
