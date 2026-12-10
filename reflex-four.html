@@ -50,109 +50,301 @@ main{
 
  width:min(100%,1180px);
 
+ min-height:100svh;
+
  height:100svh;
 
  margin:auto;
 
  padding:clamp(6px,1.2vh,14px) clamp(8px,1.5vw,20px);
 
- display:flex;flex-direction:column;gap:clamp(5px,.8vh,9px);
+ display:flex;
+
+ flex-direction:column;
+
+ gap:clamp(5px,.8vh,9px);
 
 }
 
 header{
 
- height:28px;flex:none;display:flex;align-items:center;
+ height:28px;
 
- justify-content:space-between;padding:0 4px;
+ flex:none;
+
+ display:flex;
+
+ align-items:center;
+
+ justify-content:space-between;
+
+ padding:0 4px;
 
 }
 
-.brand{font-weight:950;letter-spacing:.14em;font-size:clamp(14px,2vw,19px)}
+.brand{
+
+ font-weight:950;
+
+ letter-spacing:.14em;
+
+ font-size:clamp(14px,2vw,19px);
+
+}
 
 .brand span{color:#65ddff}
 
 .tag{
 
- font-size:10px;color:#70ddff;border:1px solid #31566b;
+ font-size:10px;
 
- padding:3px 9px;border-radius:99px;letter-spacing:.12em;
+ color:#70ddff;
+
+ border:1px solid #31566b;
+
+ padding:3px 9px;
+
+ border-radius:99px;
+
+ letter-spacing:.12em;
 
 }
 
 .panel{
 
- min-height:0;flex:1;
+ min-height:0;
+
+ flex:1;
 
  background:linear-gradient(180deg,#17283ced,#0d1929ed);
 
- border:1px solid var(--line);border-radius:17px;
+ border:1px solid var(--line);
+
+ border-radius:17px;
 
  padding:clamp(7px,1.2vh,12px);
 
  box-shadow:0 16px 48px #0006;
 
- display:flex;flex-direction:column;gap:clamp(5px,.8vh,9px);
+ display:flex;
+
+ flex-direction:column;
+
+ gap:clamp(5px,.8vh,9px);
 
 }
 
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;flex:none}
+.stats{
+
+ display:grid;
+
+ grid-template-columns:repeat(3,1fr);
+
+ gap:7px;
+
+ flex:none;
+
+}
 
 .stat{
 
- background:#091522;border:1px solid #263c53;border-radius:10px;
+ background:#091522;
 
- padding:4px;text-align:center;
+ border:1px solid #263c53;
+
+ border-radius:10px;
+
+ padding:4px;
+
+ text-align:center;
 
 }
 
-.stat small{display:block;color:var(--muted);font-size:9px;letter-spacing:.1em}
+.stat small{
 
-.stat strong{font-size:clamp(16px,2.4vh,22px);font-variant-numeric:tabular-nums}
+ display:block;
+
+ color:var(--muted);
+
+ font-size:9px;
+
+ letter-spacing:.1em;
+
+}
+
+.stat strong{
+
+ font-size:clamp(16px,2.4vh,22px);
+
+ font-variant-numeric:tabular-nums;
+
+}
 
 .stage{
 
- position:relative;flex:1;min-height:0;overflow:hidden;
+ position:relative;
 
- border-radius:12px;background:linear-gradient(#b9d2df,#344c5a 48%,#101c28);
+ flex:1;
+
+ min-height:100px;
+
+ overflow:hidden;
+
+ border-radius:12px;
+
+ background:linear-gradient(#b9d2df,#344c5a 48%,#101c28);
 
 }
 
-#game{display:block;width:100%;height:100%;touch-action:none}
+#game{
+
+ display:block;
+
+ width:100%;
+
+ height:100%;
+
+ touch-action:none;
+
+}
 
 #message{
 
- position:absolute;inset:0;display:flex;align-items:center;
+ position:absolute;
 
- justify-content:center;text-align:center;padding:12px;
+ inset:0;
 
- background:#06111dcc;overflow:auto;
+ display:flex;
+
+ align-items:center;
+
+ justify-content:center;
+
+ text-align:center;
+
+ padding:12px;
+
+ background:#06111dcc;
+
+ overflow:auto;
 
 }
 
 #message .box{
 
- max-width:420px;width:100%;background:#112238ed;
+ max-width:430px;
 
- border:1px solid #46617b;border-radius:15px;
+ width:100%;
 
- padding:17px 20px;box-shadow:0 12px 36px #0009;
+ background:#112238ed;
+
+ border:1px solid #46617b;
+
+ border-radius:15px;
+
+ padding:17px 20px;
+
+ box-shadow:0 12px 36px #0009;
 
 }
 
-#message h2{font-size:clamp(19px,3vh,26px);margin:0 0 7px;letter-spacing:.04em}
+#message h2{
 
-#message p{font-size:clamp(11px,1.6vh,13px);color:#c5d4e2;line-height:1.6;margin:0}
+ font-size:clamp(19px,3vh,26px);
+
+ margin:0 0 7px;
+
+ letter-spacing:.04em;
+
+}
+
+#message p{
+
+ font-size:clamp(11px,1.6vh,13px);
+
+ color:#c5d4e2;
+
+ line-height:1.6;
+
+ margin:0;
+
+}
+
+.result-info{
+
+ margin-top:12px;
+
+ display:grid;
+
+ grid-template-columns:1fr 1fr;
+
+ gap:6px;
+
+ text-align:left;
+
+}
+
+.result-item{
+
+ background:#091522;
+
+ border:1px solid #30465e;
+
+ border-radius:8px;
+
+ padding:7px 9px;
+
+}
+
+.result-item small{
+
+ display:block;
+
+ color:#9fb4c9;
+
+ font-size:9px;
+
+}
+
+.result-item strong{
+
+ display:block;
+
+ color:#eaf7ff;
+
+ font-size:12px;
+
+ margin-top:2px;
+
+}
 
 .error-detail{
 
- margin-top:12px;padding:10px;background:#071321;
+ margin-top:12px;
 
- border:1px solid #52677d;border-radius:8px;color:#ffb7a9;
+ padding:10px;
 
- text-align:left;font-size:11px;line-height:1.5;
+ background:#071321;
 
- word-break:break-word;white-space:pre-wrap;max-height:180px;overflow:auto;
+ border:1px solid #52677d;
+
+ border-radius:8px;
+
+ color:#ffb7a9;
+
+ text-align:left;
+
+ font-size:11px;
+
+ line-height:1.5;
+
+ word-break:break-word;
+
+ white-space:pre-wrap;
+
+ max-height:180px;
+
+ overflow:auto;
 
 }
 
@@ -160,23 +352,43 @@ header{
 
 .settings{
 
- display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:none;
+ display:grid;
+
+ grid-template-columns:1fr 1fr;
+
+ gap:7px;
+
+ flex:none;
 
 }
 
 .setting{
 
- background:#091522;border:1px solid #263c53;border-radius:10px;
+ background:#091522;
 
- padding:7px 9px;min-width:0;
+ border:1px solid #263c53;
+
+ border-radius:10px;
+
+ padding:7px 9px;
+
+ min-width:0;
 
 }
 
 .setting label{
 
- display:flex;justify-content:space-between;gap:6px;
+ display:flex;
 
- font-size:10px;color:var(--muted);margin-bottom:5px;
+ justify-content:space-between;
+
+ gap:6px;
+
+ font-size:10px;
+
+ color:var(--muted);
+
+ margin-bottom:5px;
 
 }
 
@@ -184,55 +396,141 @@ header{
 
 select{
 
- width:100%;height:27px;background:#172b42;color:var(--text);
+ width:100%;
 
- border:1px solid #3b5875;border-radius:7px;padding:2px 6px;
+ height:29px;
 
- font:inherit;font-size:12px;
+ background:#172b42;
+
+ color:var(--text);
+
+ border:1px solid #3b5875;
+
+ border-radius:7px;
+
+ padding:2px 6px;
+
+ font:inherit;
+
+ font-size:12px;
 
 }
 
-input[type=range]{width:100%;accent-color:#43c9f4;margin:0}
+input[type=range]{
 
-.controls{display:grid;grid-template-columns:1fr 1fr;gap:9px;flex:none}
+ width:100%;
+
+ accent-color:#43c9f4;
+
+ margin:0;
+
+}
+
+.controls{
+
+ display:grid;
+
+ grid-template-columns:1fr 1fr;
+
+ gap:9px;
+
+ flex:none;
+
+}
 
 button{
 
- font:inherit;color:var(--text);border:1px solid #3b5875;
+ font:inherit;
+
+ color:var(--text);
+
+ border:1px solid #3b5875;
 
  background:linear-gradient(180deg,#294561,#172b42);
 
- border-radius:11px;min-height:clamp(40px,6.5vh,54px);
+ border-radius:11px;
 
- font-weight:850;font-size:clamp(13px,1.9vh,16px);
+ min-height:clamp(40px,6.5vh,54px);
 
- touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer;
+ font-weight:850;
+
+ font-size:clamp(13px,1.9vh,16px);
+
+ touch-action:none;
+
+ user-select:none;
+
+ -webkit-user-select:none;
+
+ cursor:pointer;
 
 }
 
 button:active,.pressed{
 
- background:#176184;border-color:#70e2ff;box-shadow:0 0 18px #35bce755;
+ background:#176184;
+
+ border-color:#70e2ff;
+
+ box-shadow:0 0 18px #35bce755;
 
 }
 
 button span{
 
- display:block;font-size:10px;color:#b3cada;font-weight:500;margin-top:1px;
+ display:block;
+
+ font-size:10px;
+
+ color:#b3cada;
+
+ font-weight:500;
+
+ margin-top:1px;
 
 }
 
-.actions{display:flex;gap:8px;flex:none}
+.actions{
 
-.actions button{min-height:32px;flex:1;font-size:12px}
+ display:flex;
 
-#start{background:linear-gradient(90deg,#087ea6,#2868b7);border:0}
+ gap:8px;
+
+ flex:none;
+
+}
+
+.actions button{
+
+ min-height:32px;
+
+ flex:1;
+
+ font-size:12px;
+
+}
+
+#start{
+
+ background:linear-gradient(90deg,#087ea6,#2868b7);
+
+ border:0;
+
+}
 
 .hint{
 
- color:var(--muted);font-size:10px;line-height:1.3;
+ color:var(--muted);
 
- text-align:center;margin:0;flex:none;
+ font-size:10px;
+
+ line-height:1.3;
+
+ text-align:center;
+
+ margin:0;
+
+ flex:none;
 
 }
 
@@ -242,7 +540,13 @@ button span{
 
  .stats,.controls,.actions,.settings{
 
-  max-width:680px;width:100%;margin-left:auto;margin-right:auto;
+  max-width:680px;
+
+  width:100%;
+
+  margin-left:auto;
+
+  margin-right:auto;
 
  }
 
@@ -250,7 +554,7 @@ button span{
 
 }
 
-@media(max-height:620px){
+@media(max-height:700px){
 
  main{padding-top:4px;padding-bottom:4px;gap:4px}
 
@@ -294,11 +598,29 @@ button span{
 
  <div class="stats">
 
-  <div class="stat"><small>SCORE</small><strong id="score">0</strong></div>
+  <div class="stat">
 
-  <div class="stat"><small>SPEED LEVEL</small><strong id="level">1 / 6</strong></div>
+   <small>SCORE</small>
 
-  <div class="stat"><small>NEXT UP</small><strong id="next">50</strong></div>
+   <strong id="score">0</strong>
+
+  </div>
+
+  <div class="stat">
+
+   <small>SPEED LEVEL</small>
+
+   <strong id="level">1 / 6</strong>
+
+  </div>
+
+  <div class="stat">
+
+   <small>NEXT UP</small>
+
+   <strong id="next">50</strong>
+
+  </div>
 
  </div>
 
@@ -320,9 +642,9 @@ button span{
 
      押している間は外側へ、離すと内側へ移動。<br><br>
 
-     モード・カメラ角度・距離を設定して、<br>
+     難易度と各種設定を選んで、<br>
 
-     スタートを押してください！
+     ゲームスタート！
 
     </p>
 
@@ -336,13 +658,23 @@ button span{
 
   <div class="setting">
 
-   <label for="mode">GAME MODE <strong id="modeName">EASY</strong></label>
+   <label for="preset">
 
-   <select id="mode">
+    DIFFICULTY
 
-    <option value="easy">EASY — 交互に出現</option>
+    <strong id="presetName">NORMAL</strong>
 
-    <option value="hard">HARD — 左右同時に出現</option>
+   </label>
+
+   <select id="preset">
+
+    <option value="easy">EASY — やさしい</option>
+
+    <option value="normal" selected>NORMAL — 標準</option>
+
+    <option value="hard">HARD — 高難易度</option>
+
+    <option value="custom">CUSTOM — 自分で設定</option>
 
    </select>
 
@@ -350,29 +682,81 @@ button span{
 
   <div class="setting">
 
-   <label for="angle">CAMERA ANGLE <strong><span id="angleValue">28</span>°</strong></label>
+   <label for="spawnInterval">
 
-   <input id="angle" type="range" min="10" max="60" value="28" step="1">
+    OBSTACLE FREQUENCY
+
+    <strong><span id="frequencyValue">0.30</span>秒</strong>
+
+   </label>
+
+   <input id="spawnInterval" type="range"
+
+    min="0.10" max="1.00" value="0.30" step="0.05">
 
   </div>
 
   <div class="setting">
 
-   <label for="distance">CAMERA DISTANCE <strong><span id="distanceValue">23</span></strong></label>
+   <label for="ballSize">
 
-   <input id="distance" type="range" min="12" max="38" value="23" step="1">
+    BALL SIZE
+
+    <strong><span id="ballSizeValue">1.0</span>倍</strong>
+
+   </label>
+
+   <input id="ballSize" type="range"
+
+    min="0.6" max="1.6" value="1.0" step="0.1">
 
   </div>
 
-  <div class="setting" style="display:flex;align-items:center">
+  <div class="setting">
 
-   <div style="font-size:10px;color:#a9bbce;line-height:1.5">
+   <label for="maxLevel">
 
-    CAMERA ADJUSTMENT<br>
+    MAX SPEED LEVEL
 
-    <strong style="color:#70ddff">角度と距離はいつでも変更可能</strong>
+    <strong>LEVEL <span id="maxLevelValue">6</span></strong>
 
-   </div>
+   </label>
+
+   <input id="maxLevel" type="range"
+
+    min="1" max="10" value="6" step="1">
+
+  </div>
+
+  <div class="setting">
+
+   <label for="angle">
+
+    CAMERA ANGLE
+
+    <strong><span id="angleValue">28</span>°</strong>
+
+   </label>
+
+   <input id="angle" type="range"
+
+    min="10" max="60" value="28" step="1">
+
+  </div>
+
+  <div class="setting">
+
+   <label for="distance">
+
+    CAMERA DISTANCE
+
+    <strong><span id="distanceValue">23</span></strong>
+
+   </label>
+
+   <input id="distance" type="range"
+
+    min="12" max="38" value="23" step="1">
 
   </div>
 
@@ -380,9 +764,21 @@ button span{
 
  <div class="controls">
 
-  <button id="left">◀ LEFT<span>F キー / 押している間だけ左へ</span></button>
+  <button id="left">
 
-  <button id="right">RIGHT ▶<span>J キー / 押している間だけ右へ</span></button>
+   ◀ LEFT
+
+   <span>F キー / 押している間だけ左へ</span>
+
+  </button>
+
+  <button id="right">
+
+   RIGHT ▶
+
+   <span>J キー / 押している間だけ右へ</span>
+
+  </button>
 
  </div>
 
@@ -396,7 +792,7 @@ button span{
 
  <p class="hint">
 
-  回避で+1点、50点ごとにスピードアップ。最大レベル6。
+  回避で+1点。50点ごとにスピードアップ。最大レベルは設定可能。
 
  </p>
 
@@ -424,7 +820,11 @@ function showError(title,detail){
 
    <div class="error-detail"></div>
 
-   <p style="margin-top:10px">このエラー表示をスクリーンショットで送ってください。</p>
+   <p style="margin-top:10px">
+
+    このエラー表示をスクリーンショットで送ってください。
+
+   </p>
 
   </div>`;
 
@@ -442,11 +842,15 @@ try{
 
 }catch(err){
 
- showError('3Dライブラリ読み込みエラー',
+ showError(
+
+  '3Dライブラリ読み込みエラー',
 
   (err?.stack||err?.message||String(err))+
 
-  '\n\nThree.jsの配信元に接続できなかった可能性があります。');
+  '\n\nThree.jsの配信元に接続できなかった可能性があります。'
+
+ );
 
  throw err;
 
@@ -464,19 +868,29 @@ let obstacles=[];
 
 let running=false;
 
-let score=0,level=1;
+let score=0;
 
-let leftHeld=false,rightHeld=false;
+let level=1;
 
-let leftX=-1,rightX=1;
+let leftHeld=false;
 
-let leftTarget=-1,rightTarget=1;
+let rightHeld=false;
+
+let leftX=-1;
+
+let rightX=1;
+
+let leftTarget=-1;
+
+let rightTarget=1;
 
 let lastSpawn=0;
 
 let easySide=0;
 
-let raf=0,previous=0;
+let raf=0;
+
+let previous=0;
 
 const PLAYER_Z=5.1;
 
@@ -490,17 +904,79 @@ const LANE_X=[-3,-1,1,3];
 
 const MOVE_SECONDS=.02;
 
-const SPAWN_INTERVAL=100;
-
 const BASE_SPEED=20;
 
 const SPEED_PER_LEVEL=3.5;
 
-const MAX_LEVEL=6;
-
 let cameraAngle=28;
 
 let cameraDistance=23;
+
+let spawnInterval=.30;
+
+let ballSize=1.0;
+
+let maxLevel=6;
+
+let preset='normal';
+
+const presets={
+
+ easy:{
+
+  spawnInterval:.60,
+
+  ballSize:1.2,
+
+  maxLevel:4,
+
+  baseSpeed:17,
+
+  speedPerLevel:2.5,
+
+  spawnMode:'easy'
+
+ },
+
+ normal:{
+
+  spawnInterval:.30,
+
+  ballSize:1.0,
+
+  maxLevel:6,
+
+  baseSpeed:20,
+
+  speedPerLevel:3.5,
+
+  spawnMode:'both'
+
+ },
+
+ hard:{
+
+  spawnInterval:.15,
+
+  ballSize:.9,
+
+  maxLevel:8,
+
+  baseSpeed:24,
+
+  speedPerLevel:4.5,
+
+  spawnMode:'both'
+
+ }
+
+};
+
+let baseSpeed=20;
+
+let speedPerLevel=3.5;
+
+let spawnMode='both';
 
 const mat=(color,roughness=.65,metalness=.05)=>
 
@@ -520,8 +996,6 @@ function updateCamera(){
 
  const height=Math.tan(radians)*cameraDistance;
 
- // 距離を変えても角度は維持する
-
  camera.position.set(
 
   0,
@@ -540,27 +1014,59 @@ function updateCamera(){
 
 }
 
+function updateBallSize(){
+
+ if(!balls.length)return;
+
+ for(const ball of balls){
+
+  ball.scale.setScalar(ballSize);
+
+  ball.position.y=.52*ballSize+.04;
+
+ }
+
+ render();
+
+}
+
 function init3D(){
 
  try{
 
   const testCanvas=document.createElement('canvas');
 
-  const gl=testCanvas.getContext('webgl2')||
+  const gl=
+
+   testCanvas.getContext('webgl2')||
 
    testCanvas.getContext('webgl')||
 
    testCanvas.getContext('experimental-webgl');
 
-  if(!gl)throw new Error('WebGLコンテキストを作成できませんでした。');
+  if(!gl){
+
+   throw new Error('WebGLコンテキストを作成できませんでした。');
+
+  }
 
   renderer=new THREE.WebGLRenderer({
 
-   canvas,antialias:true,alpha:false,powerPreference:'default'
+   canvas,
+
+   antialias:true,
+
+   alpha:false,
+
+   powerPreference:'default'
 
   });
 
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+  renderer.setPixelRatio(
+
+   Math.min(window.devicePixelRatio||1,2)
+
+  );
 
   renderer.shadowMap.enabled=true;
 
@@ -578,7 +1084,11 @@ function init3D(){
 
   updateCamera();
 
-  scene.add(new THREE.HemisphereLight(0xe8f7ff,0x293746,2.0));
+  scene.add(
+
+   new THREE.HemisphereLight(0xe8f7ff,0x293746,2.0)
+
+  );
 
   const sun=new THREE.DirectionalLight(0xffffff,2.6);
 
@@ -592,7 +1102,9 @@ function init3D(){
 
   const ground=new THREE.Mesh(
 
-   new THREE.PlaneGeometry(100,100),mat(0x182633)
+   new THREE.PlaneGeometry(100,100),
+
+   mat(0x182633)
 
   );
 
@@ -608,7 +1120,9 @@ function init3D(){
 
   const road=new THREE.Mesh(
 
-   new THREE.BoxGeometry(8.5,.28,39),roadMat
+   new THREE.BoxGeometry(8.5,.28,39),
+
+   roadMat
 
   );
 
@@ -626,9 +1140,15 @@ function init3D(){
 
     new THREE.BoxGeometry(
 
-     (x===-4.05||x===4.05)?.11:.055,.025,38
+     (x===-4.05||x===4.05)?.11:.055,
 
-    ),lineMat
+     .025,
+
+     38
+
+    ),
+
+    lineMat
 
    );
 
@@ -644,7 +1164,9 @@ function init3D(){
 
     const stud=new THREE.Mesh(
 
-     new THREE.BoxGeometry(.035,.018,.45),mat(0x80939a)
+     new THREE.BoxGeometry(.035,.018,.45),
+
+     mat(0x80939a)
 
     );
 
@@ -660,9 +1182,15 @@ function init3D(){
 
   const blueMat=new THREE.MeshPhysicalMaterial({
 
-   color:0x0878ff,roughness:.22,metalness:.08,
+   color:0x0878ff,
 
-   clearcoat:.8,clearcoatRoughness:.15
+   roughness:.22,
+
+   metalness:.08,
+
+   clearcoat:.8,
+
+   clearcoatRoughness:.15
 
   });
 
@@ -682,6 +1210,8 @@ function init3D(){
 
   }
 
+  updateBallSize();
+
   resize();
 
   render();
@@ -690,13 +1220,17 @@ function init3D(){
 
   console.error('3D INITIALIZATION ERROR:',err);
 
-  showError('3D起動エラー',
+  showError(
+
+   '3D起動エラー',
 
    'エラー名: '+(err?.name||'不明')+
 
    '\n\nエラー内容:\n'+(err?.message||String(err))+
 
-   '\n\n詳細:\n'+(err?.stack||'詳細情報なし'));
+   '\n\n詳細:\n'+(err?.stack||'詳細情報なし')
+
+  );
 
  }
 
@@ -732,7 +1266,7 @@ if(window.ResizeObserver){
 
 function speed(){
 
- return BASE_SPEED+(level-1)*SPEED_PER_LEVEL;
+ return baseSpeed+(level-1)*speedPerLevel;
 
 }
 
@@ -740,9 +1274,17 @@ function updateStats(){
 
  $('score').textContent=score;
 
- $('level').textContent=level+' / '+MAX_LEVEL;
+ $('level').textContent=level+' / '+maxLevel;
 
- $('next').textContent=level>=MAX_LEVEL?'MAX':50-score%50;
+ if(level>=maxLevel){
+
+  $('next').textContent='MAX';
+
+ }else{
+
+  $('next').textContent=50-score%50;
+
+ }
 
 }
 
@@ -776,7 +1318,11 @@ function spawn(side){
 
  // 完全ランダム。同じレーンが連続してもOK
 
- const lane=options[Math.floor(Math.random()*options.length)];
+ const lane=options[
+
+  Math.floor(Math.random()*options.length)
+
+ ];
 
  const geometry=new THREE.BoxGeometry(1.48,1.45,.42);
 
@@ -800,7 +1346,17 @@ function spawn(side){
 
  mesh.add(edge);
 
- obstacles.push({side,lane,mesh,scored:false});
+ obstacles.push({
+
+  side,
+
+  lane,
+
+  mesh,
+
+  scored:false
+
+ });
 
 }
 
@@ -824,9 +1380,75 @@ function disposeObstacle(o){
 
 function clearObstacles(){
 
- for(const o of obstacles)disposeObstacle(o);
+ for(const o of obstacles){
+
+  disposeObstacle(o);
+
+ }
 
  obstacles=[];
+
+}
+
+function applyPreset(name){
+
+ preset=name;
+
+ if(name==='custom'){
+
+  $('presetName').textContent='CUSTOM';
+
+  return;
+
+ }
+
+ const p=presets[name];
+
+ if(!p)return;
+
+ spawnInterval=p.spawnInterval;
+
+ ballSize=p.ballSize;
+
+ maxLevel=p.maxLevel;
+
+ baseSpeed=p.baseSpeed;
+
+ speedPerLevel=p.speedPerLevel;
+
+ spawnMode=p.spawnMode;
+
+ $('spawnInterval').value=spawnInterval.toFixed(2);
+
+ $('ballSize').value=ballSize.toFixed(1);
+
+ $('maxLevel').value=maxLevel;
+
+ $('frequencyValue').textContent=spawnInterval.toFixed(2);
+
+ $('ballSizeValue').textContent=ballSize.toFixed(1);
+
+ $('maxLevelValue').textContent=maxLevel;
+
+ $('presetName').textContent=name.toUpperCase();
+
+ updateBallSize();
+
+ updateStats();
+
+}
+
+function markCustom(){
+
+ if(preset!=='custom'){
+
+  preset='custom';
+
+  $('preset').value='custom';
+
+  $('presetName').textContent='CUSTOM';
+
+ }
 
 }
 
@@ -858,6 +1480,8 @@ function start(){
 
  balls[1].position.x=1;
 
+ updateBallSize();
+
  $('left').classList.remove('pressed');
 
  $('right').classList.remove('pressed');
@@ -874,7 +1498,7 @@ function start(){
 
 }
 
-function end(){
+function showGameOver(){
 
  running=false;
 
@@ -886,15 +1510,65 @@ function end(){
 
  $('right').classList.remove('pressed');
 
+ const presetNames={
+
+  easy:'EASY',
+
+  normal:'NORMAL',
+
+  hard:'HARD',
+
+  custom:'CUSTOM'
+
+ };
+
+ const info=[
+
+  ['難易度',presetNames[preset]||'CUSTOM'],
+
+  ['スコア',score+'点'],
+
+  ['到達レベル',level+' / '+maxLevel],
+
+  ['最大レベル設定',maxLevel],
+
+  ['障害物の間隔',spawnInterval.toFixed(2)+'秒'],
+
+  ['ボールの大きさ',ballSize.toFixed(1)+'倍'],
+
+  ['カメラ角度',cameraAngle+'°'],
+
+  ['カメラ距離',cameraDistance]
+
+ ];
+
+ const grid=info.map(([label,value])=>`
+
+  <div class="result-item">
+
+   <small>${label}</small>
+
+   <strong>${value}</strong>
+
+  </div>
+
+ `).join('');
+
  $('message').innerHTML=`
 
   <div class="box">
 
    <h2>GAME OVER</h2>
 
-   <p>スコア：<b>${score}</b><br>到達レベル：<b>${level} / ${MAX_LEVEL}</b><br>もう一度挑戦してみよう！</p>
+   <p>ゲーム終了！今回のプレイ情報はこちらです。</p>
 
-  </div>`;
+   <div class="result-info">${grid}</div>
+
+   <p style="margin-top:12px">リスタートして、もう一度挑戦しよう！</p>
+
+  </div>
+
+ `;
 
  $('message').classList.remove('hidden');
 
@@ -902,7 +1576,7 @@ function end(){
 
 function spawnByMode(){
 
- if($('mode').value==='easy'){
+ if(spawnMode==='easy'){
 
   spawn(easySide);
 
@@ -926,7 +1600,9 @@ function loop(now){
 
  previous=now;
 
- if(now-lastSpawn>=SPAWN_INTERVAL){
+ const intervalMs=spawnInterval*1000;
+
+ if(now-lastSpawn>=intervalMs){
 
   spawnByMode();
 
@@ -934,7 +1610,7 @@ function loop(now){
 
  }
 
- const moveRatio=Math.min(1,dt/MOVE_SECONDS);
+ const moveRatio=Math.min(1,dt/.02);
 
  leftX+=(leftTarget-leftX)*moveRatio;
 
@@ -952,7 +1628,9 @@ function loop(now){
 
   o.mesh.position.z+=obstacleMove;
 
-  const scale=1+Math.max(0,(o.mesh.position.z-SPAWN_Z)/31)*.16;
+  const scale=1+
+
+   Math.max(0,(o.mesh.position.z-SPAWN_Z)/31)*.16;
 
   o.mesh.scale.setScalar(scale);
 
@@ -960,15 +1638,17 @@ function loop(now){
 
    o.scored=true;
 
-   const playerLane=o.side===0
+   const playerX=o.side===0?leftX:rightX;
 
-    ?(leftX<-2?0:1)
+   const obstacleX=LANE_X[o.lane];
 
-    :(rightX>2?3:2);
+   // ボールの大きさも衝突判定に反映
 
-   if(o.lane===playerLane){
+   const collisionWidth=.74+(.52*ballSize);
 
-    end();
+   if(Math.abs(playerX-obstacleX)<collisionWidth){
+
+    showGameOver();
 
     render();
 
@@ -978,11 +1658,19 @@ function loop(now){
 
    score++;
 
-   level=Math.min(MAX_LEVEL,1+Math.floor(score/50));
+   level=Math.min(
+
+    maxLevel,
+
+    1+Math.floor(score/50)
+
+   );
 
    updateStats();
 
   }
+
+  // コースの手前端まで進んでから削除
 
   if(o.mesh.position.z>=REMOVE_Z){
 
@@ -1002,7 +1690,11 @@ function loop(now){
 
 function render(){
 
- if(renderer&&scene&&camera)renderer.render(scene,camera);
+ if(renderer&&scene&&camera){
+
+  renderer.render(scene,camera);
+
+ }
 
 }
 
@@ -1014,7 +1706,11 @@ function bindButton(id,side){
 
   e.preventDefault();
 
-  try{el.setPointerCapture(e.pointerId)}catch{}
+  try{
+
+   el.setPointerCapture(e.pointerId);
+
+  }catch{}
 
   hold(side,true);
 
@@ -1038,11 +1734,65 @@ $('start').addEventListener('click',start);
 
 $('restart').addEventListener('click',start);
 
-$('mode').addEventListener('change',()=>{
+// 難易度プリセット
 
- $('modeName').textContent=$('mode').value.toUpperCase();
+$('preset').addEventListener('change',()=>{
+
+ applyPreset($('preset').value);
 
 });
+
+// 障害物の出現間隔
+
+$('spawnInterval').addEventListener('input',()=>{
+
+ spawnInterval=Number($('spawnInterval').value);
+
+ $('frequencyValue').textContent=
+
+  spawnInterval.toFixed(2);
+
+ markCustom();
+
+});
+
+// ボールの大きさ
+
+$('ballSize').addEventListener('input',()=>{
+
+ ballSize=Number($('ballSize').value);
+
+ $('ballSizeValue').textContent=
+
+  ballSize.toFixed(1);
+
+ updateBallSize();
+
+ markCustom();
+
+});
+
+// 最大スピードレベル
+
+$('maxLevel').addEventListener('input',()=>{
+
+ maxLevel=Number($('maxLevel').value);
+
+ $('maxLevelValue').textContent=maxLevel;
+
+ if(level>maxLevel){
+
+  level=maxLevel;
+
+ }
+
+ updateStats();
+
+ markCustom();
+
+});
+
+// カメラ角度
 
 $('angle').addEventListener('input',()=>{
 
@@ -1054,6 +1804,8 @@ $('angle').addEventListener('input',()=>{
 
 });
 
+// カメラ距離
+
 $('distance').addEventListener('input',()=>{
 
  cameraDistance=Number($('distance').value);
@@ -1063,6 +1815,8 @@ $('distance').addEventListener('input',()=>{
  updateCamera();
 
 });
+
+// キーボード操作
 
 window.addEventListener('keydown',e=>{
 
@@ -1100,9 +1854,17 @@ window.addEventListener('keyup',e=>{
 
  const k=e.key.toLowerCase();
 
- if(k==='f'||k==='arrowleft')hold('left',false);
+ if(k==='f'||k==='arrowleft'){
 
- if(k==='j'||k==='arrowright')hold('right',false);
+  hold('left',false);
+
+ }
+
+ if(k==='j'||k==='arrowright'){
+
+  hold('right',false);
+
+ }
 
 });
 
@@ -1125,6 +1887,14 @@ window.addEventListener('blur',()=>{
  }
 
 });
+
+// 初期設定
+
+applyPreset('normal');
+
+$('angleValue').textContent=cameraAngle;
+
+$('distanceValue').textContent=cameraDistance;
 
 init3D();
 
