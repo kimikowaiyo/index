@@ -34,11 +34,7 @@
 
 *{box-sizing:border-box}
 
-html,body{
-
- margin:0;width:100%;height:100%;overflow:hidden;
-
-}
+html,body{margin:0;width:100%;height:100%;overflow:hidden}
 
 body{
 
@@ -250,8 +246,6 @@ button span{
 
  }
 
- .stage{min-height:0}
-
  .hint{font-size:11px}
 
 }
@@ -302,7 +296,7 @@ button span{
 
   <div class="stat"><small>SCORE</small><strong id="score">0</strong></div>
 
-  <div class="stat"><small>SPEED LEVEL</small><strong id="level">1</strong></div>
+  <div class="stat"><small>SPEED LEVEL</small><strong id="level">1 / 6</strong></div>
 
   <div class="stat"><small>NEXT UP</small><strong id="next">50</strong></div>
 
@@ -326,7 +320,7 @@ button span{
 
      押している間は外側へ、離すと内側へ移動。<br><br>
 
-     モードとカメラ角度を設定して、<br>
+     モード・カメラ角度・距離を設定して、<br>
 
      スタートを押してください！
 
@@ -362,6 +356,26 @@ button span{
 
   </div>
 
+  <div class="setting">
+
+   <label for="distance">CAMERA DISTANCE <strong><span id="distanceValue">23</span></strong></label>
+
+   <input id="distance" type="range" min="12" max="38" value="23" step="1">
+
+  </div>
+
+  <div class="setting" style="display:flex;align-items:center">
+
+   <div style="font-size:10px;color:#a9bbce;line-height:1.5">
+
+    CAMERA ADJUSTMENT<br>
+
+    <strong style="color:#70ddff">角度と距離はいつでも変更可能</strong>
+
+   </div>
+
+  </div>
+
  </div>
 
  <div class="controls">
@@ -382,7 +396,7 @@ button span{
 
  <p class="hint">
 
-  回避で+1点、50点ごとにスピードアップ。HARDは左右同時に障害物が出現。
+  回避で+1点、50点ごとにスピードアップ。最大レベル6。
 
  </p>
 
@@ -474,21 +488,19 @@ const COLLISION_Z=4.35;
 
 const LANE_X=[-3,-1,1,3];
 
-// 球の移動にかける時間。小さくすると速くなる
-
 const MOVE_SECONDS=.02;
 
-// 障害物の出現間隔
-
-const SPAWN_INTERVAL=200;
-
-// 障害物の初速と、50点ごとの加速量
+const SPAWN_INTERVAL=100;
 
 const BASE_SPEED=20;
 
 const SPEED_PER_LEVEL=3.5;
 
+const MAX_LEVEL=6;
+
 let cameraAngle=28;
+
+let cameraDistance=23;
 
 const mat=(color,roughness=.65,metalness=.05)=>
 
@@ -504,13 +516,21 @@ function updateCamera(){
 
  if(!camera)return;
 
- const horizontal=23;
-
  const radians=cameraAngle*Math.PI/180;
 
- const height=Math.tan(radians)*horizontal;
+ const height=Math.tan(radians)*cameraDistance;
 
- camera.position.set(0,height,14);
+ // 距離を変えても角度は維持する
+
+ camera.position.set(
+
+  0,
+
+  height,
+
+  -9+cameraDistance
+
+ );
 
  camera.lookAt(0,0,-9);
 
@@ -606,7 +626,7 @@ function init3D(){
 
     new THREE.BoxGeometry(
 
-     x===-4.05||x===4.05?.11:.055,.025,38
+     (x===-4.05||x===4.05)?.11:.055,.025,38
 
     ),lineMat
 
@@ -720,9 +740,9 @@ function updateStats(){
 
  $('score').textContent=score;
 
- $('level').textContent=level;
+ $('level').textContent=level+' / '+MAX_LEVEL;
 
- $('next').textContent=50-score%50;
+ $('next').textContent=level>=MAX_LEVEL?'MAX':50-score%50;
 
 }
 
@@ -754,7 +774,7 @@ function spawn(side){
 
  const options=side===0?[0,1]:[2,3];
 
- // 完全ランダム。同じレーンが連続しても変更しない
+ // 完全ランダム。同じレーンが連続してもOK
 
  const lane=options[Math.floor(Math.random()*options.length)];
 
@@ -872,7 +892,7 @@ function end(){
 
    <h2>GAME OVER</h2>
 
-   <p>スコア：<b>${score}</b><br>もう一度挑戦してみよう！</p>
+   <p>スコア：<b>${score}</b><br>到達レベル：<b>${level} / ${MAX_LEVEL}</b><br>もう一度挑戦してみよう！</p>
 
   </div>`;
 
@@ -882,19 +902,13 @@ function end(){
 
 function spawnByMode(){
 
- const mode=$('mode').value;
-
- if(mode==='easy'){
-
-  // EASY：左右交互に1個ずつ
+ if($('mode').value==='easy'){
 
   spawn(easySide);
 
   easySide=1-easySide;
 
  }else{
-
-  // HARD：左右それぞれ完全ランダムで同時出現
 
   spawn(0);
 
@@ -919,8 +933,6 @@ function loop(now){
   lastSpawn=now;
 
  }
-
- // 瞬間移動ではなく、短い時間をかけて滑らかに移動
 
  const moveRatio=Math.min(1,dt/MOVE_SECONDS);
 
@@ -948,8 +960,6 @@ function loop(now){
 
    o.scored=true;
 
-   // 左の障害物は左の球、右の障害物は右の球で判定
-
    const playerLane=o.side===0
 
     ?(leftX<-2?0:1)
@@ -968,13 +978,11 @@ function loop(now){
 
    score++;
 
-   level=1+Math.floor(score/50);
+   level=Math.min(MAX_LEVEL,1+Math.floor(score/50));
 
    updateStats();
 
   }
-
-  // 手前端まで進んでから削除
 
   if(o.mesh.position.z>=REMOVE_Z){
 
@@ -997,8 +1005,6 @@ function render(){
  if(renderer&&scene&&camera)renderer.render(scene,camera);
 
 }
-
-// ボタン操作
 
 function bindButton(id,side){
 
@@ -1043,6 +1049,16 @@ $('angle').addEventListener('input',()=>{
  cameraAngle=Number($('angle').value);
 
  $('angleValue').textContent=cameraAngle;
+
+ updateCamera();
+
+});
+
+$('distance').addEventListener('input',()=>{
+
+ cameraDistance=Number($('distance').value);
+
+ $('distanceValue').textContent=cameraDistance;
 
  updateCamera();
 
