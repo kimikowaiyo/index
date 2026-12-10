@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#101827">
+<title>DOTLAB — REFLEX FOUR</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#141f31;--line:#2b3b53;--text:#eef4ff;--muted:#9aabc2;--cyan:#55d9ff;--pink:#ff668e}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top,#182944 0%,#0b1220 58%);color:var(--text);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh;display:flex;justify-content:center;padding:18px 12px 28px}
+main{width:min(100%,620px)}
+header{display:flex;justify-content:space-between;align-items:center;margin:4px 2px 14px}
+.brand{font-weight:900;letter-spacing:.12em;font-size:18px}.brand span{color:var(--cyan)}
+.tag{font-size:11px;color:var(--cyan);border:1px solid #31566b;padding:5px 9px;border-radius:99px;letter-spacing:.12em}
+.panel{background:linear-gradient(180deg,#172438,#111b2b);border:1px solid var(--line);border-radius:20px;padding:14px;box-shadow:0 18px 50px #0005}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.stat{background:#0c1626;border:1px solid #26364c;border-radius:12px;padding:9px;text-align:center}
+.stat small{display:block;color:var(--muted);font-size:10px;letter-spacing:.1em}
+.stat strong{font-size:22px;font-variant-numeric:tabular-nums}
+canvas{display:block;width:100%;aspect-ratio:4/5;background:#091321;border:1px solid #2b4059;border-radius:15px;touch-action:none}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+button{font:inherit;color:var(--text);border:1px solid #38506b;background:linear-gradient(180deg,#243750,#19283d);border-radius:14px;min-height:64px;font-weight:800;font-size:17px;touch-action:manipulation;cursor:pointer}
+button:active{transform:scale(.98);background:#2a4b65}
+button span{display:block;font-size:11px;color:#a9c5d9;font-weight:500;margin-top:3px}
+.actions{display:flex;gap:8px;margin-top:10px}
+.actions button{min-height:44px;flex:1;font-size:13px}
+#start{background:linear-gradient(90deg,#087ea6,#2868b7);border:0}
+.hint{color:var(--muted);font-size:12px;line-height:1.7;margin:12px 3px 0}
+.overlay{position:relative}
+#message{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:22px;background:#07111dcc;border-radius:15px}
+#message .box{max-width:280px}
+#message h2{font-size:25px;margin:0 0 8px}
+#message p{font-size:13px;color:#c1cede;line-height:1.7;margin:0}
+.hidden{display:none!important}
+@media(min-width:560px){body{padding-top:28px}.panel{padding:18px}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand">DOT<span>LAB</span></div><div class="tag">ARCADE / 001</div></header>
+<section class="panel">
+  <div class="stats">
+    <div class="stat"><small>SCORE</small><strong id="score">0</strong></div>
+    <div class="stat"><small>SPEED LEVEL</small><strong id="level">1</strong></div>
+    <div class="stat"><small>NEXT UP</small><strong id="next">50</strong></div>
+  </div>
+  <div class="overlay">
+    <canvas id="game" width="480" height="600" aria-label="4レーン反射神経ゲーム"></canvas>
+    <div id="message"><div class="box"><h2>REFLEX FOUR</h2><p>4つのレーンを移動して障害物を避けよう。<br>F / J または下のボタンで移動。<br><br>スタートを押してゲーム開始！</p></div></div>
+  </div>
+  <div class="controls">
+    <button id="left">◀ LEFT<span>F キー</span></button>
+    <button id="right">RIGHT ▶<span>J キー</span></button>
+  </div>
+  <div class="actions"><button id="start">ゲームスタート</button><button id="restart">リスタート</button></div>
+  <p class="hint">障害物は0.5秒ごとに1つ出現。1つ避けるごとに+1点、50点ごとに接近スピードが上がります。障害物は1列につき1つだけなので、常に避けられるレーンが残ります。</p>
+</section>
+</main>
+<script>
+(()=>{
+const canvas=document.getElementById('game'),ctx=canvas.getContext('2d');
+const $=id=>document.getElementById(id);
+const W=480,H=600,LANES=4,SPAWN_MS=500,MOVE_MS=100;
+let running=false,over=false,score=0,level=1,playerLane=1,targetLane=1,moveFrom=1,moveStart=0;
+let obstacles=[],lastSpawn=0,lastTime=0,raf=0,previousLane=-1,flash=0;
+const hitY=520,spawnY=115;
+function speedForLevel(l){return Math.max(900,2200-(l-1)*130)} // travel duration in ms; lower is faster
+function laneX(l,y){const t=(y-spawnY)/(hitY-spawnY);const left=78-42*t,right=402+42*t;return left+(right-left)*(l+.5)/4}
+function laneWidth(y){const t=(y-spawnY)/(hitY-spawnY);return 72+38*t}
+function updateStats(){$('score').textContent=score;$('level').textContent=level;$('next').textContent=50-(score%50)}
+function move(dir){
+ if(!running)return;
+ const now=performance.now();
+ const current=visualLane(now);
+ const next=Math.max(0,Math.min(3,Math.round(current)+dir));
+ if(next===Math.round(current) && targetLane===next)return;
+ moveFrom=current;targetLane=next;moveStart=now;
+}
+function visualLane(now){
+ const p=Math.min(1,(now-moveStart)/MOVE_MS);
+ return moveFrom+(targetLane-moveFrom)*ease(p);
+}
+function ease(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2}
+function spawn(){
+ // One obstacle per wave: three lanes remain open, so a safe route always exists.
+ let lane=Math.floor(Math.random()*4);
+ if(lane===previousLane) lane=(lane+1+Math.floor(Math.random()*3))%4;
+ previousLane=lane;
+ obstacles.push({lane, born:performance.now(), duration:speedForLevel(level), counted:false});
+}
+function start(){
+ cancelAnimationFrame(raf);running=true;over=false;score=0;level=1;playerLane=1;targetLane=1;moveFrom=1;moveStart=performance.now();obstacles=[];previousLane=-1;lastSpawn=performance.now();lastTime=lastSpawn;flash=0;updateStats();
+ $('message').classList.add('hidden');raf=requestAnimationFrame(loop);
+}
+function end(){
+ running=false;over=true;
+ $('message').innerHTML='<div class="box"><h2>GAME OVER</h2><p>スコア：<b>'+score+'</b><br>もう一度挑戦してみよう！</p></div>';
+ $('message').classList.remove('hidden');
+}
+function loop(now){
+ if(!running)return;
+ const dt=Math.min(40,now-lastTime);lastTime=now;
+ if(now-lastSpawn>=SPAWN_MS){spawn();lastSpawn+=SPAWN_MS;if(now-lastSpawn>=SPAWN_MS)lastSpawn=now;}
+ const p=visualLane(now);
+ for(const ob of obstacles){
+   const progress=(now-ob.born)/ob.duration;
+   ob.y=spawnY+(hitY-spawnY)*progress;
+   if(progress>=1&&!ob.counted){
+     ob.counted=true;
+     if(Math.abs(p-ob.lane)<.48){end();draw(now);return;}
+     score++;const newLevel=1+Math.floor(score/50);
+     if(newLevel!==level)level=newLevel;
+     updateStats();
+   }
+ }
+ obstacles=obstacles.filter(o=>!o.counted);
+ draw(now);
+ raf=requestAnimationFrame(loop);
+}
+function draw(now){
+ ctx.clearRect(0,0,W,H);
+ const bg=ctx.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#0a1728');bg.addColorStop(1,'#101b2c');ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+ // distant glow
+ ctx.fillStyle='#55d9ff0b';ctx.beginPath();ctx.ellipse(240,100,175,75,0,0,Math.PI*2);ctx.fill();
+ // perspective lanes
+ for(let i=0;i<=4;i++){
+  const topX=78+i*81,bottomX=36+i*102;
+  ctx.strokeStyle=i===0||i===4?'#47627d':'#263d57';ctx.lineWidth=i===0||i===4?2:1.5;
+  ctx.beginPath();ctx.moveTo(topX,spawnY);ctx.lineTo(bottomX,hitY+24);ctx.stroke();
+ }
+ ctx.strokeStyle='#4a718c';ctx.setLineDash([5,9]);ctx.beginPath();ctx.moveTo(38,hitY+24);ctx.lineTo(442,hitY+24);ctx.stroke();ctx.setLineDash([]);
+ // distance markers
+ for(let i=0;i<5;i++){let y=160+i*82;ctx.strokeStyle='#ffffff0b';ctx.beginPath();ctx.moveTo(75-(y-spawnY)*.07,y);ctx.lineTo(405+(y-spawnY)*.07,y);ctx.stroke()}
+ // obstacles
+ for(const ob of obstacles){
+  const y=ob.y??spawnY,x=laneX(ob.lane,y),w=laneWidth(y)*.64,h=18+(y-spawnY)*.055;
+  ctx.save();ctx.shadowColor='#ff668e';ctx.shadowBlur=18;
+  const g=ctx.createLinearGradient(x-w/2,y-h,x+w/2,y);g.addColorStop(0,'#ff9aaf');g.addColorStop(1,'#e83e70');
+  ctx.fillStyle=g;roundRect(ctx,x-w/2,y-h,w,h,6);ctx.fill();
+  ctx.restore();
+  ctx.strokeStyle='#ffd3dd';ctx.lineWidth=1.5;ctx.stroke();
+ }
+ // player
+ const lane=visualLane(now),py=hitY+8,px=laneX(lane,py),pw=laneWidth(py)*.55;
+ ctx.save();ctx.shadowColor='#55d9ff';ctx.shadowBlur=22;
+ ctx.fillStyle='#55d9ff';roundRect(ctx,px-pw/2,py-20,pw,26,8);ctx.fill();
+ ctx.fillStyle='#e9fbff';roundRect(ctx,px-pw*.25,py-15,pw*.5,6,3);ctx.fill();
+ ctx.restore();
+ // labels
+ ctx.fillStyle='#8fa8c3';ctx.font='11px system-ui';ctx.textAlign='center';
+ for(let i=0;i<4;i++)ctx.fillText(String(i+1),laneX(i,hitY+50),hitY+50);
+ ctx.fillStyle='#d6e8fa';ctx.font='12px system-ui';ctx.fillText('MOVE LEFT  ←                         →  MOVE RIGHT',240,580);
+}
+function roundRect(c,x,y,w,h,r){c.beginPath();c.roundRect(x,y,w,h,r)}
+$('left').addEventListener('pointerdown',e=>{e.preventDefault();move(-1)});
+$('right').addEventListener('pointerdown',e=>{e.preventDefault();move(1)});
+$('start').addEventListener('click',start);$('restart').addEventListener('click',start);
+window.addEventListener('keydown',e=>{
+ if(e.repeat)return;
+ if(e.key.toLowerCase()==='f'||e.key==='ArrowLeft'){e.preventDefault();move(-1)}
+ if(e.key.toLowerCase()==='j'||e.key==='ArrowRight'){e.preventDefault();move(1)}
+ if((e.key===' '||e.key==='Enter')&&!running){e.preventDefault();start()}
+});
+draw(performance.now());
+})();
+</script>
+</body>
+</html>
