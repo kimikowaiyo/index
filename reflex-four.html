@@ -16,57 +16,215 @@
 
 <style>
 
-:root{color-scheme:dark;--bg:#081321;--panel:#122033;--line:#30465e;--text:#eff7ff;--muted:#a9bbce}
+:root{
+
+ color-scheme:dark;
+
+ --bg:#081321;
+
+ --panel:#122033;
+
+ --line:#30465e;
+
+ --text:#eff7ff;
+
+ --muted:#a9bbce;
+
+}
 
 *{box-sizing:border-box}
 
-html,body{margin:0;width:100%;height:100%;overflow:hidden}
+html,body{
 
-body{background:radial-gradient(ellipse at 50% 0%,#1d3852,#081321 65%);color:var(--text);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+ margin:0;width:100%;height:100%;overflow:hidden;
 
-main{width:min(100%,1180px);height:100svh;margin:auto;padding:clamp(6px,1.2vh,14px) clamp(8px,1.5vw,20px);display:flex;flex-direction:column;gap:clamp(5px,.8vh,9px)}
+}
 
-header{height:28px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 4px}
+body{
+
+ background:radial-gradient(ellipse at 50% 0%,#1d3852,#081321 65%);
+
+ color:var(--text);
+
+ font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+
+}
+
+main{
+
+ width:min(100%,1180px);
+
+ height:100svh;
+
+ margin:auto;
+
+ padding:clamp(6px,1.2vh,14px) clamp(8px,1.5vw,20px);
+
+ display:flex;flex-direction:column;gap:clamp(5px,.8vh,9px);
+
+}
+
+header{
+
+ height:28px;flex:none;display:flex;align-items:center;
+
+ justify-content:space-between;padding:0 4px;
+
+}
 
 .brand{font-weight:950;letter-spacing:.14em;font-size:clamp(14px,2vw,19px)}
 
 .brand span{color:#65ddff}
 
-.tag{font-size:10px;color:#70ddff;border:1px solid #31566b;padding:3px 9px;border-radius:99px;letter-spacing:.12em}
+.tag{
 
-.panel{min-height:0;flex:1;background:linear-gradient(180deg,#17283ced,#0d1929ed);border:1px solid var(--line);border-radius:17px;padding:clamp(7px,1.2vh,12px);box-shadow:0 16px 48px #0006;display:flex;flex-direction:column;gap:clamp(5px,.8vh,9px)}
+ font-size:10px;color:#70ddff;border:1px solid #31566b;
+
+ padding:3px 9px;border-radius:99px;letter-spacing:.12em;
+
+}
+
+.panel{
+
+ min-height:0;flex:1;
+
+ background:linear-gradient(180deg,#17283ced,#0d1929ed);
+
+ border:1px solid var(--line);border-radius:17px;
+
+ padding:clamp(7px,1.2vh,12px);
+
+ box-shadow:0 16px 48px #0006;
+
+ display:flex;flex-direction:column;gap:clamp(5px,.8vh,9px);
+
+}
 
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;flex:none}
 
-.stat{background:#091522;border:1px solid #263c53;border-radius:10px;padding:4px;text-align:center}
+.stat{
+
+ background:#091522;border:1px solid #263c53;border-radius:10px;
+
+ padding:4px;text-align:center;
+
+}
 
 .stat small{display:block;color:var(--muted);font-size:9px;letter-spacing:.1em}
 
 .stat strong{font-size:clamp(16px,2.4vh,22px);font-variant-numeric:tabular-nums}
 
-.stage{position:relative;flex:1;min-height:0;overflow:hidden;border-radius:12px;background:linear-gradient(#b9d2df,#344c5a 48%,#101c28)}
+.stage{
+
+ position:relative;flex:1;min-height:0;overflow:hidden;
+
+ border-radius:12px;background:linear-gradient(#b9d2df,#344c5a 48%,#101c28);
+
+}
 
 #game{display:block;width:100%;height:100%;touch-action:none}
 
-#message{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;background:#06111dcc;overflow:auto}
+#message{
 
-#message .box{max-width:420px;width:100%;background:#112238ed;border:1px solid #46617b;border-radius:15px;padding:17px 20px;box-shadow:0 12px 36px #0009}
+ position:absolute;inset:0;display:flex;align-items:center;
+
+ justify-content:center;text-align:center;padding:12px;
+
+ background:#06111dcc;overflow:auto;
+
+}
+
+#message .box{
+
+ max-width:420px;width:100%;background:#112238ed;
+
+ border:1px solid #46617b;border-radius:15px;
+
+ padding:17px 20px;box-shadow:0 12px 36px #0009;
+
+}
 
 #message h2{font-size:clamp(19px,3vh,26px);margin:0 0 7px;letter-spacing:.04em}
 
 #message p{font-size:clamp(11px,1.6vh,13px);color:#c5d4e2;line-height:1.6;margin:0}
 
-.error-detail{margin-top:12px;padding:10px;background:#071321;border:1px solid #52677d;border-radius:8px;color:#ffb7a9;text-align:left;font-size:11px;line-height:1.5;word-break:break-word;white-space:pre-wrap;max-height:180px;overflow:auto}
+.error-detail{
+
+ margin-top:12px;padding:10px;background:#071321;
+
+ border:1px solid #52677d;border-radius:8px;color:#ffb7a9;
+
+ text-align:left;font-size:11px;line-height:1.5;
+
+ word-break:break-word;white-space:pre-wrap;max-height:180px;overflow:auto;
+
+}
 
 .hidden{display:none!important}
 
+.settings{
+
+ display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:none;
+
+}
+
+.setting{
+
+ background:#091522;border:1px solid #263c53;border-radius:10px;
+
+ padding:7px 9px;min-width:0;
+
+}
+
+.setting label{
+
+ display:flex;justify-content:space-between;gap:6px;
+
+ font-size:10px;color:var(--muted);margin-bottom:5px;
+
+}
+
+.setting strong{color:#70ddff}
+
+select{
+
+ width:100%;height:27px;background:#172b42;color:var(--text);
+
+ border:1px solid #3b5875;border-radius:7px;padding:2px 6px;
+
+ font:inherit;font-size:12px;
+
+}
+
+input[type=range]{width:100%;accent-color:#43c9f4;margin:0}
+
 .controls{display:grid;grid-template-columns:1fr 1fr;gap:9px;flex:none}
 
-button{font:inherit;color:var(--text);border:1px solid #3b5875;background:linear-gradient(180deg,#294561,#172b42);border-radius:11px;min-height:clamp(40px,6.5vh,54px);font-weight:850;font-size:clamp(13px,1.9vh,16px);touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer}
+button{
 
-button:active,.pressed{background:#176184;border-color:#70e2ff;box-shadow:0 0 18px #35bce755}
+ font:inherit;color:var(--text);border:1px solid #3b5875;
 
-button span{display:block;font-size:10px;color:#b3cada;font-weight:500;margin-top:1px}
+ background:linear-gradient(180deg,#294561,#172b42);
+
+ border-radius:11px;min-height:clamp(40px,6.5vh,54px);
+
+ font-weight:850;font-size:clamp(13px,1.9vh,16px);
+
+ touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer;
+
+}
+
+button:active,.pressed{
+
+ background:#176184;border-color:#70e2ff;box-shadow:0 0 18px #35bce755;
+
+}
+
+button span{
+
+ display:block;font-size:10px;color:#b3cada;font-weight:500;margin-top:1px;
+
+}
 
 .actions{display:flex;gap:8px;flex:none}
 
@@ -74,11 +232,53 @@ button span{display:block;font-size:10px;color:#b3cada;font-weight:500;margin-to
 
 #start{background:linear-gradient(90deg,#087ea6,#2868b7);border:0}
 
-.hint{color:var(--muted);font-size:10px;line-height:1.3;text-align:center;margin:0;flex:none}
+.hint{
 
-@media(min-width:760px){.panel{padding:9px 13px;gap:7px}.stats,.controls,.actions{max-width:680px;width:100%;margin-left:auto;margin-right:auto}.stage{min-height:0}.hint{font-size:11px}}
+ color:var(--muted);font-size:10px;line-height:1.3;
 
-@media(max-height:620px){main{padding-top:4px;padding-bottom:4px;gap:4px}header{height:23px}.panel{padding:5px;gap:4px}.stat{padding:2px}.stat small{font-size:8px}button{min-height:34px}.actions button{min-height:27px}.hint{font-size:9px}}
+ text-align:center;margin:0;flex:none;
+
+}
+
+@media(min-width:760px){
+
+ .panel{padding:9px 13px;gap:7px}
+
+ .stats,.controls,.actions,.settings{
+
+  max-width:680px;width:100%;margin-left:auto;margin-right:auto;
+
+ }
+
+ .stage{min-height:0}
+
+ .hint{font-size:11px}
+
+}
+
+@media(max-height:620px){
+
+ main{padding-top:4px;padding-bottom:4px;gap:4px}
+
+ header{height:23px}
+
+ .panel{padding:5px;gap:4px}
+
+ .stat{padding:2px}
+
+ .stat small{font-size:8px}
+
+ button{min-height:34px}
+
+ .actions button{min-height:27px}
+
+ .setting{padding:4px 7px}
+
+ .setting label{margin-bottom:2px}
+
+ .hint{font-size:9px}
+
+}
 
 </style>
 
@@ -118,9 +318,47 @@ button span{display:block;font-size:10px;color:#b3cada;font-weight:500;margin-to
 
     <h2>REFLEX FOUR</h2>
 
-    <p>本物の3D空間で遊ぶ4レーンゲーム。<br>F / J または左右ボタンを押している間、<br>対応する球が外側のレーンへ移動。<br>離すと内側のレーンに戻ります。<br><br>スタートを押してゲーム開始！</p>
+    <p>
+
+     4レーンの3D反射神経ゲーム。<br>
+
+     F / J または左右ボタンで球を操作。<br>
+
+     押している間は外側へ、離すと内側へ移動。<br><br>
+
+     モードとカメラ角度を設定して、<br>
+
+     スタートを押してください！
+
+    </p>
 
    </div>
+
+  </div>
+
+ </div>
+
+ <div class="settings">
+
+  <div class="setting">
+
+   <label for="mode">GAME MODE <strong id="modeName">EASY</strong></label>
+
+   <select id="mode">
+
+    <option value="easy">EASY — 交互に出現</option>
+
+    <option value="hard">HARD — 左右同時に出現</option>
+
+   </select>
+
+  </div>
+
+  <div class="setting">
+
+   <label for="angle">CAMERA ANGLE <strong><span id="angleValue">28</span>°</strong></label>
+
+   <input id="angle" type="range" min="10" max="60" value="28" step="1">
 
   </div>
 
@@ -142,7 +380,11 @@ button span{display:block;font-size:10px;color:#b3cada;font-weight:500;margin-to
 
  </div>
 
- <p class="hint">障害物は0.5秒ごとにランダム出現。回避で+1点、50点ごとにスピードアップ。</p>
+ <p class="hint">
+
+  回避で+1点、50点ごとにスピードアップ。HARDは左右同時に障害物が出現。
+
+ </p>
 
 </section>
 
@@ -156,9 +398,19 @@ const message=$('message');
 
 function showError(title,detail){
 
- message.innerHTML='<div class="box"><h2></h2><p>3Dの起動中に問題が発生しました。</p><div class="error-detail"></div><p style="margin-top:10px">このエラー表示をスクリーンショットで送ってください。</p></div>';
+ message.innerHTML=`
 
- message.querySelector('h2').textContent=title;
+  <div class="box">
+
+   <h2>${title}</h2>
+
+   <p>3Dの起動中に問題が発生しました。</p>
+
+   <div class="error-detail"></div>
+
+   <p style="margin-top:10px">このエラー表示をスクリーンショットで送ってください。</p>
+
+  </div>`;
 
  message.querySelector('.error-detail').textContent=detail;
 
@@ -178,7 +430,11 @@ try{
 
 }catch(err){
 
- showError('3Dライブラリ読み込みエラー',(err?.stack||err?.message||String(err))+'\n\nThree.jsの配信元に接続できなかった可能性があります。');
+ showError('3Dライブラリ読み込みエラー',
+
+  (err?.stack||err?.message||String(err))+
+
+  '\n\nThree.jsの配信元に接続できなかった可能性があります。');
 
  throw err;
 
@@ -186,587 +442,689 @@ try{
 
 (()=>{
 
- const canvas=$('game'),stage=canvas.parentElement;
+const canvas=$('game');
 
- let renderer,scene,camera;
+const stage=canvas.parentElement;
 
- let balls=[],obstacles=[],running=false,score=0,level=1;
+let renderer,scene,camera;
 
- let leftHeld=false,rightHeld=false;
+let balls=[];
 
- let leftX=-1,rightX=1,leftTarget=-1,rightTarget=1;
+let obstacles=[];
 
- let leftMoveFrom=-1,rightMoveFrom=1;
+let running=false;
 
- let leftMoveStartTime=0,rightMoveStartTime=0;
+let score=0,level=1;
 
- let lastSpawn=0,raf=0,previous=0;
+let leftHeld=false,rightHeld=false;
 
- const PLAYER_Z=5.1;
+let leftX=-1,rightX=1;
 
- const SPAWN_Z=-25;
+let leftTarget=-1,rightTarget=1;
 
- const REMOVE_Z=12.5;
+let lastSpawn=0;
 
- const COLLISION_Z=4.35;
+let easySide=0;
 
- const LANE_X=[-3,-1,1,3];
+let raf=0,previous=0;
 
- const MOVE_SECONDS=.05;
+let lastLane=[-1,-1];
 
- const mat=(color,roughness=.65,metalness=.05)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
+const PLAYER_Z=5.1;
 
- const roadMat=mat(0x303c43);
+const SPAWN_Z=-25;
 
- const lineMat=mat(0xe8f1ee,.45);
+const REMOVE_Z=12.5;
 
- const redMat=mat(0xd83b32,.42,.12);
+const COLLISION_Z=4.35;
 
- function init3D(){
+const LANE_X=[-3,-1,1,3];
 
-  try{
+const MOVE_SECONDS=.05;
 
-   const testCanvas=document.createElement('canvas');
+const SPAWN_INTERVAL=500;
 
-   const gl=testCanvas.getContext('webgl2')||testCanvas.getContext('webgl')||testCanvas.getContext('experimental-webgl');
+let cameraAngle=28;
 
-   if(!gl)throw new Error('WebGLコンテキストを作成できませんでした。\nこの環境でWebGLが無効になっている可能性があります。');
+const mat=(color,roughness=.65,metalness=.05)=>
 
-   renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'default'});
+ new THREE.MeshStandardMaterial({color,roughness,metalness});
 
-   renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+const roadMat=mat(0x303c43);
 
-   renderer.shadowMap.enabled=true;
+const lineMat=mat(0xe8f1ee,.45);
 
-   renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+const redMat=mat(0xd83b32,.42,.12);
 
-   renderer.outputColorSpace=THREE.SRGBColorSpace;
+function updateCamera(){
 
-   scene=new THREE.Scene();
+ if(!camera)return;
 
-   scene.background=new THREE.Color(0xb9d0db);
+ const horizontal=23;
 
-   scene.fog=new THREE.Fog(0xb9d0db,26,65);
+ const radians=cameraAngle*Math.PI/180;
 
-   camera=new THREE.PerspectiveCamera(48,1,.1,100);
+ const height=Math.tan(radians)*horizontal;
 
-   // 斜め約30度からコースを見る
+ camera.position.set(0,height,14);
 
-   camera.position.set(0,12,14);
+ camera.lookAt(0,0,-9);
 
-   camera.lookAt(0,0,-9);
+ camera.updateProjectionMatrix();
 
-   scene.add(new THREE.HemisphereLight(0xe8f7ff,0x293746,2.0));
+ render();
 
-   const sun=new THREE.DirectionalLight(0xffffff,2.6);
+}
 
-   sun.position.set(-5,13,7);
+function init3D(){
 
-   sun.castShadow=true;
+ try{
 
-   sun.shadow.mapSize.set(1024,1024);
+  const testCanvas=document.createElement('canvas');
 
-   scene.add(sun);
+  const gl=testCanvas.getContext('webgl2')||
 
-   const ground=new THREE.Mesh(new THREE.PlaneGeometry(100,100),mat(0x182633));
+   testCanvas.getContext('webgl')||
 
-   ground.rotation.x=-Math.PI/2;
+   testCanvas.getContext('experimental-webgl');
 
-   ground.position.y=-.28;
+  if(!gl)throw new Error('WebGLコンテキストを作成できませんでした。');
 
-   ground.position.z=-5;
+  renderer=new THREE.WebGLRenderer({
 
-   ground.receiveShadow=true;
+   canvas,antialias:true,alpha:false,powerPreference:'default'
 
-   scene.add(ground);
+  });
 
-   const road=new THREE.Mesh(new THREE.BoxGeometry(8.5,.28,39),roadMat);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
 
-   road.position.set(0,-.12,-7);
+  renderer.shadowMap.enabled=true;
 
-   road.receiveShadow=true;
+  renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 
-   road.castShadow=true;
+  renderer.outputColorSpace=THREE.SRGBColorSpace;
 
-   scene.add(road);
+  scene=new THREE.Scene();
 
-   for(const x of [-4.05,-2,0,2,4.05]){
+  scene.background=new THREE.Color(0xb9d0db);
 
-    const line=new THREE.Mesh(
+  scene.fog=new THREE.Fog(0xb9d0db,26,65);
 
-     new THREE.BoxGeometry(x===-4.05||x===4.05?.11:.055,.025,38),
+  camera=new THREE.PerspectiveCamera(48,1,.1,100);
 
-     lineMat
+  updateCamera();
 
-    );
+  scene.add(new THREE.HemisphereLight(0xe8f7ff,0x293746,2.0));
 
-    line.position.set(x,.035,-7);
+  const sun=new THREE.DirectionalLight(0xffffff,2.6);
 
-    scene.add(line);
+  sun.position.set(-5,13,7);
 
-   }
+  sun.castShadow=true;
 
-   for(let z=-24;z<=9;z+=3){
+  sun.shadow.mapSize.set(1024,1024);
 
-    for(const x of [-3,-1,1,3]){
+  scene.add(sun);
 
-     const stud=new THREE.Mesh(new THREE.BoxGeometry(.035,.018,.45),mat(0x80939a));
+  const ground=new THREE.Mesh(
 
-     stud.position.set(x,.045,z);
-
-     scene.add(stud);
-
-    }
-
-   }
-
-   const sphereGeo=new THREE.SphereGeometry(.52,32,24);
-
-   const blueMat=new THREE.MeshPhysicalMaterial({
-
-    color:0x0878ff,roughness:.22,metalness:.08,clearcoat:.8,clearcoatRoughness:.15
-
-   });
-
-   for(const x of [-1,1]){
-
-    const ball=new THREE.Mesh(sphereGeo,blueMat);
-
-    ball.position.set(x,.56,PLAYER_Z);
-
-    ball.castShadow=true;
-
-    ball.receiveShadow=true;
-
-    scene.add(ball);
-
-    balls.push(ball);
-
-   }
-
-   resize();
-
-   render();
-
-  }catch(err){
-
-   console.error('3D INITIALIZATION ERROR:',err);
-
-   showError('3D起動エラー',
-
-    'エラー名: '+(err?.name||'不明')+
-
-    '\n\nエラー内容:\n'+(err?.message||String(err))+
-
-    '\n\n詳細:\n'+(err?.stack||'詳細情報なし')
-
-   );
-
-  }
-
- }
-
- function resize(){
-
-  if(!renderer||!camera)return;
-
-  const w=Math.max(1,stage.clientWidth),h=Math.max(1,stage.clientHeight);
-
-  renderer.setSize(w,h,false);
-
-  camera.aspect=w/h;
-
-  camera.updateProjectionMatrix();
-
-  render();
-
- }
-
- if(window.ResizeObserver)new ResizeObserver(resize).observe(stage);
-
- else window.addEventListener('resize',resize);
-
- function speed(){return 13.5+(level-1)*1.15}
-
- function updateStats(){
-
-  $('score').textContent=score;
-
-  $('level').textContent=level;
-
-  $('next').textContent=50-score%50;
-
- }
-
- function beginMove(side,target){
-
-  if(side==='left'){
-
-   if(leftTarget!==target){
-
-    leftMoveFrom=leftX;
-
-    leftMoveStartTime=performance.now();
-
-    leftTarget=target;
-
-   }
-
-  }else if(rightTarget!==target){
-
-   rightMoveFrom=rightX;
-
-   rightMoveStartTime=performance.now();
-
-   rightTarget=target;
-
-  }
-
- }
-
- function hold(side,on){
-
-  if(!running)return;
-
-  if(side==='left'){
-
-   leftHeld=on;
-
-   beginMove('left',on?-3:-1);
-
-   $('left').classList.toggle('pressed',on);
-
-  }else{
-
-   rightHeld=on;
-
-   beginMove('right',on?3:1);
-
-   $('right').classList.toggle('pressed',on);
-
-  }
-
- }
-
- // 4レーンのどこにでもランダムで障害物を出現させる
-
- function spawn(){
-
-  const lane=Math.floor(Math.random()*4);
-
-  const geometry=new THREE.BoxGeometry(1.48,1.45,.42);
-
-  const mesh=new THREE.Mesh(geometry,redMat);
-
-  mesh.position.set(LANE_X[lane],.76,SPAWN_Z);
-
-  mesh.castShadow=true;
-
-  mesh.receiveShadow=true;
-
-  scene.add(mesh);
-
-  const edge=new THREE.LineSegments(
-
-   new THREE.EdgesGeometry(geometry),
-
-   new THREE.LineBasicMaterial({color:0x75201c})
+   new THREE.PlaneGeometry(100,100),mat(0x182633)
 
   );
 
-  mesh.add(edge);
+  ground.rotation.x=-Math.PI/2;
 
-  obstacles.push({
+  ground.position.y=-.28;
 
-   lane,
+  ground.position.z=-5;
 
-   mesh,
+  ground.receiveShadow=true;
 
-   scored:false
+  scene.add(ground);
+
+  const road=new THREE.Mesh(
+
+   new THREE.BoxGeometry(8.5,.28,39),roadMat
+
+  );
+
+  road.position.set(0,-.12,-7);
+
+  road.receiveShadow=true;
+
+  road.castShadow=true;
+
+  scene.add(road);
+
+  for(const x of [-4.05,-2,0,2,4.05]){
+
+   const line=new THREE.Mesh(
+
+    new THREE.BoxGeometry(
+
+     x===-4.05||x===4.05?.11:.055,.025,38
+
+    ),lineMat
+
+   );
+
+   line.position.set(x,.035,-7);
+
+   scene.add(line);
+
+  }
+
+  for(let z=-24;z<=9;z+=3){
+
+   for(const x of [-3,-1,1,3]){
+
+    const stud=new THREE.Mesh(
+
+     new THREE.BoxGeometry(.035,.018,.45),mat(0x80939a)
+
+    );
+
+    stud.position.set(x,.045,z);
+
+    scene.add(stud);
+
+   }
+
+  }
+
+  const sphereGeo=new THREE.SphereGeometry(.52,32,24);
+
+  const blueMat=new THREE.MeshPhysicalMaterial({
+
+   color:0x0878ff,roughness:.22,metalness:.08,
+
+   clearcoat:.8,clearcoatRoughness:.15
 
   });
 
- }
+  for(const x of [-1,1]){
 
- function disposeObstacle(o){
+   const ball=new THREE.Mesh(sphereGeo,blueMat);
 
-  scene.remove(o.mesh);
+   ball.position.set(x,.56,PLAYER_Z);
 
-  o.mesh.geometry.dispose();
+   ball.castShadow=true;
 
-  if(o.mesh.children[0]){
+   ball.receiveShadow=true;
 
-   o.mesh.children[0].geometry.dispose();
+   scene.add(ball);
 
-   o.mesh.children[0].material.dispose();
-
-  }
-
- }
-
- function clearObstacles(){
-
-  for(const o of obstacles)disposeObstacle(o);
-
-  obstacles=[];
-
- }
-
- function start(){
-
-  if(!renderer||!scene||!camera)return;
-
-  cancelAnimationFrame(raf);
-
-  clearObstacles();
-
-  running=true;
-
-  score=0;
-
-  level=1;
-
-  leftHeld=rightHeld=false;
-
-  leftTarget=leftX=leftMoveFrom=-1;
-
-  rightTarget=rightX=rightMoveFrom=1;
-
-  leftMoveStartTime=rightMoveStartTime=performance.now();
-
-  balls[0].position.x=-1;
-
-  balls[1].position.x=1;
-
-  $('left').classList.remove('pressed');
-
-  $('right').classList.remove('pressed');
-
-  lastSpawn=performance.now();
-
-  previous=lastSpawn;
-
-  updateStats();
-
-  $('message').classList.add('hidden');
-
-  raf=requestAnimationFrame(loop);
-
- }
-
- function end(){
-
-  running=false;
-
-  leftHeld=rightHeld=false;
-
-  $('left').classList.remove('pressed');
-
-  $('right').classList.remove('pressed');
-
-  $('message').innerHTML='<div class="box"><h2>GAME OVER</h2><p>スコア：<b>'+score+'</b><br>もう一度挑戦してみよう！</p></div>';
-
-  $('message').classList.remove('hidden');
-
- }
-
- function loop(now){
-
-  if(!running)return;
-
-  const dt=Math.min(.05,(now-previous)/1000);
-
-  previous=now;
-
-  if(now-lastSpawn>=500){
-
-   spawn();
-
-   lastSpawn=now;
+   balls.push(ball);
 
   }
 
-  const leftT=Math.min(1,(now-leftMoveStartTime)/(MOVE_SECONDS*1000));
-
-  const rightT=Math.min(1,(now-rightMoveStartTime)/(MOVE_SECONDS*1000));
-
-  leftX=leftMoveFrom+(leftTarget-leftMoveFrom)*leftT;
-
-  rightX=rightMoveFrom+(rightTarget-rightMoveFrom)*rightT;
-
-  balls[0].position.x=leftX;
-
-  balls[1].position.x=rightX;
-
-  const move=speed()*dt;
-
-  for(const o of obstacles){
-
-   o.mesh.position.z+=move;
-
-   const scale=1+Math.max(0,(o.mesh.position.z-SPAWN_Z)/31)*.16;
-
-   o.mesh.scale.setScalar(scale);
-
-   // 衝突判定はボール付近で1回だけ行う
-
-   if(!o.scored&&o.mesh.position.z>=COLLISION_Z){
-
-    o.scored=true;
-
-    // それぞれのレーンに対応する球の位置を判定
-
-    const playerLaneX=o.lane<2?leftX:rightX;
-
-    const playerLane=o.lane<2
-
-      ?(playerLaneX<-2?0:1)
-
-      :(playerLaneX>2?3:2);
-
-    if(o.lane===playerLane){
-
-     end();
-
-     render();
-
-     return;
-
-    }
-
-    score++;
-
-    level=1+Math.floor(score/50);
-
-    updateStats();
-
-   }
-
-  }
-
-  // ボールの位置を通過しただけでは消さず、コースの手前端で削除
-
-  for(let i=obstacles.length-1;i>=0;i--){
-
-   const o=obstacles[i];
-
-   if(o.mesh.position.z>=REMOVE_Z){
-
-    disposeObstacle(o);
-
-    obstacles.splice(i,1);
-
-   }
-
-  }
+  resize();
 
   render();
 
-  raf=requestAnimationFrame(loop);
+ }catch(err){
+
+  console.error('3D INITIALIZATION ERROR:',err);
+
+  showError('3D起動エラー',
+
+   'エラー名: '+(err?.name||'不明')+
+
+   '\n\nエラー内容:\n'+(err?.message||String(err))+
+
+   '\n\n詳細:\n'+(err?.stack||'詳細情報なし'));
 
  }
 
- function render(){
+}
 
-  if(renderer&&scene&&camera)renderer.render(scene,camera);
+function resize(){
+
+ if(!renderer||!camera)return;
+
+ const w=Math.max(1,stage.clientWidth);
+
+ const h=Math.max(1,stage.clientHeight);
+
+ renderer.setSize(w,h,false);
+
+ camera.aspect=w/h;
+
+ camera.updateProjectionMatrix();
+
+ render();
+
+}
+
+if(window.ResizeObserver){
+
+ new ResizeObserver(resize).observe(stage);
+
+}else{
+
+ window.addEventListener('resize',resize);
+
+}
+
+function speed(){
+
+ return 13.5+(level-1)*1.15;
+
+}
+
+function updateStats(){
+
+ $('score').textContent=score;
+
+ $('level').textContent=level;
+
+ $('next').textContent=50-score%50;
+
+}
+
+function hold(side,on){
+
+ if(!running)return;
+
+ if(side==='left'){
+
+  leftHeld=on;
+
+  leftTarget=on?-3:-1;
+
+  $('left').classList.toggle('pressed',on);
+
+ }else{
+
+  rightHeld=on;
+
+  rightTarget=on?3:1;
+
+  $('right').classList.toggle('pressed',on);
 
  }
 
- function bindButton(id,side){
+}
 
-  const el=$(id);
+function spawn(side){
 
-  el.addEventListener('pointerdown',e=>{
+ const options=side===0?[0,1]:[2,3];
 
-   e.preventDefault();
+ // 左右それぞれの直前のレーンを記録し、ランダムに選ぶ
 
-   try{el.setPointerCapture(e.pointerId)}catch{}
+ let lane=options[Math.floor(Math.random()*2)];
 
-   hold(side,true);
+ // 同じ側で同じレーンが続きすぎないようにする
 
-  });
+ if(lane===lastLane[side]&&Math.random()<.65){
 
-  const release=()=>hold(side,false);
-
-  ['pointerup','pointercancel','lostpointercapture'].forEach(ev=>{
-
-   el.addEventListener(ev,release);
-
-  });
+  lane=lane===options[0]?options[1]:options[0];
 
  }
 
- bindButton('left','left');
+ lastLane[side]=lane;
 
- bindButton('right','right');
+ const geometry=new THREE.BoxGeometry(1.48,1.45,.42);
 
- $('start').addEventListener('click',start);
+ const mesh=new THREE.Mesh(geometry,redMat);
 
- $('restart').addEventListener('click',start);
+ mesh.position.set(LANE_X[lane],.76,SPAWN_Z);
 
- window.addEventListener('keydown',e=>{
+ mesh.castShadow=true;
 
-  if(e.repeat)return;
+ mesh.receiveShadow=true;
 
-  const k=e.key.toLowerCase();
+ scene.add(mesh);
 
-  if(k==='f'||k==='arrowleft'){
+ const edge=new THREE.LineSegments(
 
-   e.preventDefault();
+  new THREE.EdgesGeometry(geometry),
 
-   hold('left',true);
+  new THREE.LineBasicMaterial({color:0x75201c})
 
-  }
+ );
 
-  if(k==='j'||k==='arrowright'){
+ mesh.add(edge);
 
-   e.preventDefault();
+ obstacles.push({side,lane,mesh,scored:false});
 
-   hold('right',true);
+}
 
-  }
+function disposeObstacle(o){
 
-  if((e.key===' '||e.key==='enter')&&!running){
+ scene.remove(o.mesh);
 
-   e.preventDefault();
+ o.mesh.geometry.dispose();
 
-   start();
+ const edge=o.mesh.children[0];
 
-  }
+ if(edge){
 
- });
+  edge.geometry.dispose();
 
- window.addEventListener('keyup',e=>{
+  edge.material.dispose();
 
-  const k=e.key.toLowerCase();
+ }
 
-  if(k==='f'||k==='arrowleft')hold('left',false);
+}
 
-  if(k==='j'||k==='arrowright')hold('right',false);
+function clearObstacles(){
 
- });
+ for(const o of obstacles)disposeObstacle(o);
 
- window.addEventListener('blur',()=>{
+ obstacles=[];
 
-  if(running){
+}
 
-   leftHeld=rightHeld=false;
+function start(){
 
-   beginMove('left',-1);
+ if(!renderer||!scene||!camera)return;
 
-   beginMove('right',1);
+ cancelAnimationFrame(raf);
 
-   $('left').classList.remove('pressed');
+ clearObstacles();
 
-   $('right').classList.remove('pressed');
+ running=true;
 
-  }
+ score=0;
 
- });
+ level=1;
 
- init3D();
+ easySide=0;
+
+ lastLane=[-1,-1];
+
+ leftHeld=false;
+
+ rightHeld=false;
+
+ leftTarget=leftX=-1;
+
+ rightTarget=rightX=1;
+
+ balls[0].position.x=-1;
+
+ balls[1].position.x=1;
+
+ $('left').classList.remove('pressed');
+
+ $('right').classList.remove('pressed');
+
+ lastSpawn=performance.now();
+
+ previous=lastSpawn;
 
  updateStats();
+
+ $('message').classList.add('hidden');
+
+ raf=requestAnimationFrame(loop);
+
+}
+
+function end(){
+
+ running=false;
+
+ leftHeld=false;
+
+ rightHeld=false;
+
+ $('left').classList.remove('pressed');
+
+ $('right').classList.remove('pressed');
+
+ $('message').innerHTML=`
+
+  <div class="box">
+
+   <h2>GAME OVER</h2>
+
+   <p>スコア：<b>${score}</b><br>もう一度挑戦してみよう！</p>
+
+  </div>`;
+
+ $('message').classList.remove('hidden');
+
+}
+
+function spawnByMode(){
+
+ const mode=$('mode').value;
+
+ if(mode==='easy'){
+
+  // EASY：左右交互に1個ずつ出現
+
+  spawn(easySide);
+
+  easySide=1-easySide;
+
+ }else{
+
+  // HARD：左右それぞれに同時に1個ずつ出現
+
+  spawn(0);
+
+  spawn(1);
+
+ }
+
+}
+
+function loop(now){
+
+ if(!running)return;
+
+ const dt=Math.min(.05,(now-previous)/1000);
+
+ previous=now;
+
+ if(now-lastSpawn>=SPAWN_INTERVAL){
+
+  spawnByMode();
+
+  lastSpawn=now;
+
+ }
+
+ // 球の移動
+
+ leftX+=(leftTarget-leftX)*Math.min(1,dt/MOVE_SECONDS);
+
+ rightX+=(rightTarget-rightX)*Math.min(1,dt/MOVE_SECONDS);
+
+ balls[0].position.x=leftX;
+
+ balls[1].position.x=rightX;
+
+ const move=speed()*dt;
+
+ for(let i=obstacles.length-1;i>=0;i--){
+
+  const o=obstacles[i];
+
+  o.mesh.position.z+=move;
+
+  const scale=1+Math.max(0,(o.mesh.position.z-SPAWN_Z)/31)*.16;
+
+  o.mesh.scale.setScalar(scale);
+
+  if(!o.scored&&o.mesh.position.z>=COLLISION_Z){
+
+   o.scored=true;
+
+   // 左の障害物は左の球だけ、右は右の球だけで判定
+
+   const playerLane=o.side===0
+
+    ?(leftX<-2?0:1)
+
+    :(rightX>2?3:2);
+
+   if(o.lane===playerLane){
+
+    end();
+
+    render();
+
+    return;
+
+   }
+
+   score++;
+
+   level=1+Math.floor(score/50);
+
+   updateStats();
+
+  }
+
+  // スコア判定後も手前端まで表示してから消す
+
+  if(o.mesh.position.z>=REMOVE_Z){
+
+   disposeObstacle(o);
+
+   obstacles.splice(i,1);
+
+  }
+
+ }
+
+ render();
+
+ raf=requestAnimationFrame(loop);
+
+}
+
+function render(){
+
+ if(renderer&&scene&&camera)renderer.render(scene,camera);
+
+}
+
+// ボタン操作
+
+function bindButton(id,side){
+
+ const el=$(id);
+
+ el.addEventListener('pointerdown',e=>{
+
+  e.preventDefault();
+
+  try{el.setPointerCapture(e.pointerId)}catch{}
+
+  hold(side,true);
+
+ });
+
+ const release=()=>hold(side,false);
+
+ ['pointerup','pointercancel','lostpointercapture'].forEach(ev=>{
+
+  el.addEventListener(ev,release);
+
+ });
+
+}
+
+bindButton('left','left');
+
+bindButton('right','right');
+
+$('start').addEventListener('click',start);
+
+$('restart').addEventListener('click',start);
+
+// モード表示
+
+$('mode').addEventListener('change',()=>{
+
+ $('modeName').textContent=$('mode').value.toUpperCase();
+
+});
+
+// カメラ角度調整
+
+$('angle').addEventListener('input',()=>{
+
+ cameraAngle=Number($('angle').value);
+
+ $('angleValue').textContent=cameraAngle;
+
+ updateCamera();
+
+});
+
+// キーボード操作
+
+window.addEventListener('keydown',e=>{
+
+ if(e.repeat)return;
+
+ const k=e.key.toLowerCase();
+
+ if(k==='f'||k==='arrowleft'){
+
+  e.preventDefault();
+
+  hold('left',true);
+
+ }
+
+ if(k==='j'||k==='arrowright'){
+
+  e.preventDefault();
+
+  hold('right',true);
+
+ }
+
+ if((e.key===' '||e.key==='enter')&&!running){
+
+  e.preventDefault();
+
+  start();
+
+ }
+
+});
+
+window.addEventListener('keyup',e=>{
+
+ const k=e.key.toLowerCase();
+
+ if(k==='f'||k==='arrowleft')hold('left',false);
+
+ if(k==='j'||k==='arrowright')hold('right',false);
+
+});
+
+window.addEventListener('blur',()=>{
+
+ if(running){
+
+  leftHeld=false;
+
+  rightHeld=false;
+
+  leftTarget=-1;
+
+  rightTarget=1;
+
+  $('left').classList.remove('pressed');
+
+  $('right').classList.remove('pressed');
+
+ }
+
+});
+
+init3D();
+
+updateStats();
 
 })();
 
