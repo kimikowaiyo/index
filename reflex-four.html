@@ -86,8 +86,6 @@ button span{display:block;font-size:10px;color:#b3cada;font-weight:500;margin-to
 
 .hint{color:var(--muted);font-size:10px;line-height:1.3;text-align:center;margin:0;flex:none}
 
-/* OPTIONS */
-
 #optionsScreen{position:fixed;inset:0;z-index:10;background:#06111df2;display:flex;align-items:center;justify-content:center;padding:12px;overflow:auto}
 
 .options-box{width:min(100%,650px);max-height:96svh;overflow:auto;background:linear-gradient(180deg,#172b42,#0d1929);border:1px solid #46617b;border-radius:17px;padding:14px;box-shadow:0 18px 60px #000a}
@@ -144,63 +142,53 @@ input[type=range]{width:100%;accent-color:#43c9f4;margin:0}
 
 <main>
 
-<header>
-
-  <div class="brand">DOT<span>LAB</span></div>
-
-  <div class="tag">ARCADE / 001</div>
-
-</header>
+<header><div class="brand">DOT<span>LAB</span></div><div class="tag">ARCADE / 001</div></header>
 
 <section class="panel">
 
-  <div class="stats">
+<div class="stats">
 
-    <div class="stat"><small id="scoreLabel">SCORE</small><strong id="score">0</strong></div>
+<div class="stat"><small id="scoreLabel">SCORE</small><strong id="score">0</strong></div>
 
-    <div class="stat"><small id="levelLabel">SPEED LEVEL</small><strong id="level">1 / 6</strong></div>
+<div class="stat"><small id="levelLabel">SPEED LEVEL</small><strong id="level">1 / 6</strong></div>
 
-    <div class="stat"><small id="nextLabel">NEXT UP</small><strong id="next">50</strong></div>
+<div class="stat"><small id="nextLabel">NEXT UP</small><strong id="next">50</strong></div>
 
-  </div>
+</div>
 
-  <div class="stage">
+<div class="stage">
 
-    <canvas id="game"></canvas>
+<canvas id="game"></canvas>
 
-    <div id="message">
+<div id="message"><div class="box">
 
-      <div class="box">
+<h2>REFLEX FOUR</h2>
 
-        <h2>REFLEX FOUR</h2>
+<p id="welcomeText">4レーンの3D反射神経ゲーム。<br>F / J または左右ボタンで球を操作。<br>押している間は外側へ、離すと内側へ移動。<br><br>OPTIONSから設定を変更できます。</p>
 
-        <p id="welcomeText">4レーンの3D反射神経ゲーム。<br>F / J または左右ボタンで球を操作。<br>押している間は外側へ、離すと内側へ移動。<br><br>OPTIONSから設定を変更できます。</p>
+</div></div>
 
-      </div>
+</div>
 
-    </div>
+<div class="controls">
 
-  </div>
+<button id="left"><span id="leftText">F キー / 押している間だけ左へ</span>◀ LEFT</button>
 
-  <div class="controls">
+<button id="right"><span id="rightText">J キー / 押している間だけ右へ</span>RIGHT ▶</button>
 
-    <button id="left"><span id="leftText">F キー / 押している間だけ左へ</span>◀ LEFT</button>
+</div>
 
-    <button id="right"><span id="rightText">J キー / 押している間だけ右へ</span>RIGHT ▶</button>
+<div class="actions">
 
-  </div>
+<button id="start">ゲームスタート</button>
 
-  <div class="actions">
+<button id="restart">リスタート</button>
 
-    <button id="start">ゲームスタート</button>
+<button id="optionsButton">OPTIONS ⚙</button>
 
-    <button id="restart">リスタート</button>
+</div>
 
-    <button id="optionsButton">OPTIONS ⚙</button>
-
-  </div>
-
-  <p class="hint" id="hint">回避で+1点。50点ごとにスピードアップ。</p>
+<p class="hint" id="hint">回避で+1点。50点ごとにスピードアップ。</p>
 
 </section>
 
@@ -208,137 +196,79 @@ input[type=range]{width:100%;accent-color:#43c9f4;margin:0}
 
 <div id="optionsScreen" class="hidden">
 
-  <div class="options-box">
+<div class="options-box">
 
-    <div class="options-header">
+<div class="options-header"><h2 id="optionsTitle">OPTIONS</h2><button class="close-button" id="closeOptions">✕ CLOSE</button></div>
 
-      <h2 id="optionsTitle">OPTIONS</h2>
+<div class="preview-title" id="previewTitle">LIVE GAME PREVIEW</div>
 
-      <button class="close-button" id="closeOptions">✕ CLOSE</button>
+<div class="preview-wrap">
 
-    </div>
+<canvas id="previewGame"></canvas>
 
-    <div class="preview-title" id="previewTitle">LIVE GAME PREVIEW</div>
+<div class="preview-live">● LIVE PREVIEW</div>
 
-    <div class="preview-wrap">
+<div class="preview-caption" id="previewCaption">PERFECT DODGE</div>
 
-      <canvas id="previewGame"></canvas>
+</div>
 
-      <div class="preview-live">● LIVE PREVIEW</div>
+<div class="preview-values">
 
-      <div class="preview-caption" id="previewCaption">PERFECT DODGE</div>
+<span id="previewAngle">ANGLE: 28°</span><span id="previewDistance">DISTANCE: 23</span><span id="previewBall">BALL: 1.0x</span>
 
-    </div>
+</div>
 
-    <div class="preview-values">
+<div class="option-section">
 
-      <span id="previewAngle">ANGLE: 28°</span>
+<div class="section-heading" id="basicHeading">BASIC SETTINGS</div>
 
-      <span id="previewDistance">DISTANCE: 23</span>
+<div class="option-grid">
 
-      <span id="previewBall">BALL: 1.0x</span>
+<div class="setting"><label for="language" id="languageLabel">LANGUAGE</label><select id="language"><option value="ja">日本語</option><option value="en">English</option></select></div>
 
-    </div>
+<div class="setting"><label for="preset" id="difficultyLabel">DIFFICULTY</label><select id="preset">
 
-    <div class="option-section">
+<option value="easy">EASY</option><option value="normal" selected>NORMAL</option><option value="hard">HARD</option><option value="custom">CUSTOM</option>
 
-      <div class="section-heading" id="basicHeading">BASIC SETTINGS</div>
+</select></div>
 
-      <div class="option-grid">
+</div>
 
-        <div class="setting">
+</div>
 
-          <label for="language" id="languageLabel">LANGUAGE</label>
+<div class="option-section">
 
-          <select id="language"><option value="ja">日本語</option><option value="en">English</option></select>
+<div class="section-heading" id="gameHeading">GAME SETTINGS</div>
 
-        </div>
+<div class="option-grid">
 
-        <div class="setting">
+<div class="setting"><label for="spawnInterval"><span id="frequencyLabel">OBSTACLE FREQUENCY</span><strong><span id="frequencyValue">0.30</span><span id="secondsUnit">秒</span></strong></label><input id="spawnInterval" type="range" min="0.10" max="1.00" value="0.30" step="0.05"></div>
 
-          <label for="preset" id="difficultyLabel">DIFFICULTY</label>
+<div class="setting"><label for="ballSize"><span id="ballSizeLabel">BALL SIZE</span><strong><span id="ballSizeValue">1.0</span><span id="timesUnit">倍</span></strong></label><input id="ballSize" type="range" min="0.6" max="1.6" value="1.0" step="0.1"></div>
 
-          <select id="preset">
+<div class="setting"><label for="maxLevel"><span id="maxLevelLabel">MAX SPEED LEVEL</span><strong>LEVEL <span id="maxLevelValue">6</span></strong></label><input id="maxLevel" type="range" min="1" max="10" value="6" step="1"></div>
 
-            <option value="easy">EASY</option>
+</div>
 
-            <option value="normal" selected>NORMAL</option>
+</div>
 
-            <option value="hard">HARD</option>
+<div class="option-section">
 
-            <option value="custom">CUSTOM</option>
+<div class="section-heading" id="cameraHeading">CAMERA SETTINGS</div>
 
-          </select>
+<div class="option-grid">
 
-        </div>
+<div class="setting"><label for="angle"><span id="angleLabel">CAMERA ANGLE</span><strong><span id="angleValue">28</span>°</strong></label><input id="angle" type="range" min="10" max="60" value="28" step="1"></div>
 
-      </div>
+<div class="setting"><label for="distance"><span id="distanceLabel">CAMERA DISTANCE</span><strong><span id="distanceValue">23</span></strong></label><input id="distance" type="range" min="12" max="38" value="23" step="1"></div>
 
-    </div>
+</div>
 
-    <div class="option-section">
+</div>
 
-      <div class="section-heading" id="gameHeading">GAME SETTINGS</div>
+<div class="option-footer"><button id="applyOptions">設定を保存して戻る</button></div>
 
-      <div class="option-grid">
-
-        <div class="setting">
-
-          <label for="spawnInterval"><span id="frequencyLabel">OBSTACLE FREQUENCY</span><strong><span id="frequencyValue">0.30</span><span id="secondsUnit">秒</span></strong></label>
-
-          <input id="spawnInterval" type="range" min="0.10" max="1.00" value="0.30" step="0.05">
-
-        </div>
-
-        <div class="setting">
-
-          <label for="ballSize"><span id="ballSizeLabel">BALL SIZE</span><strong><span id="ballSizeValue">1.0</span><span id="timesUnit">倍</span></strong></label>
-
-          <input id="ballSize" type="range" min="0.6" max="1.6" value="1.0" step="0.1">
-
-        </div>
-
-        <div class="setting">
-
-          <label for="maxLevel"><span id="maxLevelLabel">MAX SPEED LEVEL</span><strong>LEVEL <span id="maxLevelValue">6</span></strong></label>
-
-          <input id="maxLevel" type="range" min="1" max="10" value="6" step="1">
-
-        </div>
-
-      </div>
-
-    </div>
-
-    <div class="option-section">
-
-      <div class="section-heading" id="cameraHeading">CAMERA SETTINGS</div>
-
-      <div class="option-grid">
-
-        <div class="setting">
-
-          <label for="angle"><span id="angleLabel">CAMERA ANGLE</span><strong><span id="angleValue">28</span>°</strong></label>
-
-          <input id="angle" type="range" min="10" max="60" value="28" step="1">
-
-        </div>
-
-        <div class="setting">
-
-          <label for="distance"><span id="distanceLabel">CAMERA DISTANCE</span><strong><span id="distanceValue">23</span></strong></label>
-
-          <input id="distance" type="range" min="12" max="38" value="23" step="1">
-
-        </div>
-
-      </div>
-
-    </div>
-
-    <div class="option-footer"><button id="applyOptions">設定を保存して戻る</button></div>
-
-  </div>
+</div>
 
 </div>
 
@@ -352,27 +282,19 @@ const message=$('message');
 
 function showError(title,detail){
 
-  message.innerHTML=`<div class="box"><h2>${title}</h2><p>3Dの起動中に問題が発生しました。</p><div class="error-detail"></div><p style="margin-top:10px">このエラー表示をスクリーンショットで送ってください。</p></div>`;
+ message.innerHTML=`<div class="box"><h2>${title}</h2><p>3Dの起動中に問題が発生しました。</p><div class="error-detail"></div><p style="margin-top:10px">このエラー表示をスクリーンショットで送ってください。</p></div>`;
 
-  message.querySelector('.error-detail').textContent=detail;
+ message.querySelector('.error-detail').textContent=detail;
 
-  message.classList.remove('hidden');
+ message.classList.remove('hidden');
 
 }
 
 let THREE;
 
-try{
+try{THREE=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');}
 
-  THREE=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');
-
-}catch(err){
-
-  showError('3Dライブラリ読み込みエラー',(err?.stack||err?.message||String(err))+'\n\nThree.jsの配信元に接続できなかった可能性があります。');
-
-  throw err;
-
-}
+catch(err){showError('3Dライブラリ読み込みエラー',(err?.stack||err?.message||String(err))+'\n\nThree.jsの配信元に接続できなかった可能性があります。');throw err;}
 
 (()=>{
 
@@ -390,7 +312,13 @@ let leftX=-1,rightX=1,leftTarget=-1,rightTarget=1;
 
 let lastSpawn=0,easySide=0,raf=0,previous=0;
 
-const PLAYER_Z=5.1,SPAWN_Z=-25,REMOVE_Z=12.5,COLLISION_Z=4.35;
+const PLAYER_Z=5.1;
+
+const SPAWN_Z=-45;
+
+const REMOVE_Z=12.5;
+
+const COLLISION_Z=4.35;
 
 const LANE_X=[-3,-1,1,3];
 
@@ -402,11 +330,11 @@ let baseSpeed=20,speedPerLevel=3.5,spawnMode='both';
 
 const presets={
 
-  easy:{spawnInterval:.60,ballSize:1.2,maxLevel:4,baseSpeed:17,speedPerLevel:2.5,spawnMode:'easy'},
+ easy:{spawnInterval:.60,ballSize:1.2,maxLevel:4,baseSpeed:17,speedPerLevel:2.5,spawnMode:'easy'},
 
-  normal:{spawnInterval:.30,ballSize:1.0,maxLevel:6,baseSpeed:20,speedPerLevel:3.5,spawnMode:'both'},
+ normal:{spawnInterval:.30,ballSize:1.0,maxLevel:6,baseSpeed:20,speedPerLevel:3.5,spawnMode:'both'},
 
-  hard:{spawnInterval:.15,ballSize:.9,maxLevel:8,baseSpeed:24,speedPerLevel:4.5,spawnMode:'both'}
+ hard:{spawnInterval:.15,ballSize:.9,maxLevel:8,baseSpeed:24,speedPerLevel:4.5,spawnMode:'both'}
 
 };
 
@@ -484,47 +412,47 @@ const t=key=>translations[language][key]??key;
 
 function updateLanguage(){
 
-  document.documentElement.lang=language;
+ document.documentElement.lang=language;
 
-  const map={
+ const map={
 
-    scoreLabel:'score',levelLabel:'level',nextLabel:'next',welcomeText:'welcome',
+  scoreLabel:'score',levelLabel:'level',nextLabel:'next',welcomeText:'welcome',
 
-    leftText:'left',rightText:'right',start:'start',restart:'restart',
+  leftText:'left',rightText:'right',start:'start',restart:'restart',
 
-    optionsButton:'options',hint:'hint',optionsTitle:'optionsTitle',
+  optionsButton:'options',hint:'hint',optionsTitle:'optionsTitle',
 
-    closeOptions:'close',previewTitle:'preview',basicHeading:'basic',
+  closeOptions:'close',previewTitle:'preview',basicHeading:'basic',
 
-    languageLabel:'language',difficultyLabel:'difficulty',gameHeading:'game',
+  languageLabel:'language',difficultyLabel:'difficulty',gameHeading:'game',
 
-    frequencyLabel:'frequency',ballSizeLabel:'ball',maxLevelLabel:'max',
+  frequencyLabel:'frequency',ballSizeLabel:'ball',maxLevelLabel:'max',
 
-    cameraHeading:'camera',angleLabel:'angle',distanceLabel:'distance',
+  cameraHeading:'camera',angleLabel:'angle',distanceLabel:'distance',
 
-    applyOptions:'apply'
+  applyOptions:'apply'
 
-  };
+ };
 
-  for(const [id,key] of Object.entries(map)){
+ for(const [id,key] of Object.entries(map)){
 
-    const el=$(id);
+  const el=$(id);
 
-    if(id==='welcomeText')el.innerHTML=t(key);
+  if(id==='welcomeText')el.innerHTML=t(key);
 
-    else el.textContent=t(key);
+  else el.textContent=t(key);
 
-  }
+ }
 
-  $('secondsUnit').textContent=t('seconds');
+ $('secondsUnit').textContent=t('seconds');
 
-  $('timesUnit').textContent=t('times');
+ $('timesUnit').textContent=t('times');
 
-  const opts=$('preset').options;
+ const opts=$('preset').options;
 
-  opts[0].textContent=t('easy');opts[1].textContent=t('normal');
+ opts[0].textContent=t('easy');opts[1].textContent=t('normal');
 
-  opts[2].textContent=t('hard');opts[3].textContent=t('custom');
+ opts[2].textContent=t('hard');opts[3].textContent=t('custom');
 
 }
 
@@ -536,139 +464,137 @@ const blueMat=new THREE.MeshPhysicalMaterial({color:0x0878ff,roughness:.22,metal
 
 function setCamera(cam,angle,distance){
 
-  const radians=angle*Math.PI/180;
+ const radians=angle*Math.PI/180;
 
-  const height=Math.tan(radians)*distance;
+ const height=Math.tan(radians)*distance;
 
-  cam.position.set(0,height,-9+distance);
+ cam.position.set(0,height,-9+distance);
 
-  cam.lookAt(0,0,-9);
+ cam.lookAt(0,0,-9);
 
-  cam.updateProjectionMatrix();
+ cam.updateProjectionMatrix();
 
 }
 
 function addTrack(targetScene){
 
-  const ground=new THREE.Mesh(new THREE.PlaneGeometry(100,100),mat(0x182633));
+ const ground=new THREE.Mesh(new THREE.PlaneGeometry(120,120),mat(0x182633));
 
-  ground.rotation.x=-Math.PI/2;ground.position.y=-.28;ground.position.z=-5;
+ ground.rotation.x=-Math.PI/2;ground.position.y=-.28;ground.position.z=-15;
 
-  ground.receiveShadow=true;targetScene.add(ground);
+ ground.receiveShadow=true;targetScene.add(ground);
 
-  const road=new THREE.Mesh(new THREE.BoxGeometry(8.5,.28,39),roadMat);
+ const road=new THREE.Mesh(new THREE.BoxGeometry(8.5,.28,59),roadMat);
 
-  road.position.set(0,-.12,-7);road.receiveShadow=true;road.castShadow=true;
+ road.position.set(0,-.12,-16);road.receiveShadow=true;road.castShadow=true;
 
-  targetScene.add(road);
+ targetScene.add(road);
 
-  for(const x of [-4.05,-2,0,2,4.05]){
+ for(const x of [-4.05,-2,0,2,4.05]){
 
-    const line=new THREE.Mesh(new THREE.BoxGeometry((x===-4.05||x===4.05)?.11:.055,.025,38),lineMat);
+  const line=new THREE.Mesh(new THREE.BoxGeometry((x===-4.05||x===4.05)?.11:.055,.025,58),lineMat);
 
-    line.position.set(x,.035,-7);targetScene.add(line);
+  line.position.set(x,.035,-16);targetScene.add(line);
 
-  }
+ }
 
-  for(let z=-24;z<=9;z+=3){
+ for(let z=-42;z<=9;z+=3){
 
-    for(const x of [-3,-1,1,3]){
+  for(const x of [-3,-1,1,3]){
 
-      const stud=new THREE.Mesh(new THREE.BoxGeometry(.035,.018,.45),mat(0x80939a));
+   const stud=new THREE.Mesh(new THREE.BoxGeometry(.035,.018,.45),mat(0x80939a));
 
-      stud.position.set(x,.045,z);targetScene.add(stud);
-
-    }
+   stud.position.set(x,.045,z);targetScene.add(stud);
 
   }
+
+ }
 
 }
 
 function makeBall(targetScene,x,z){
 
-  const ball=new THREE.Mesh(new THREE.SphereGeometry(.52,32,24),blueMat);
+ const ball=new THREE.Mesh(new THREE.SphereGeometry(.52,32,24),blueMat);
 
-  ball.position.set(x,.56,z);ball.castShadow=true;ball.receiveShadow=true;
+ ball.position.set(x,.56,z);ball.castShadow=true;ball.receiveShadow=true;
 
-  targetScene.add(ball);return ball;
+ targetScene.add(ball);return ball;
 
 }
 
-/* MAIN GAME 3D */
-
 function updateCamera(){
 
-  if(camera){setCamera(camera,cameraAngle,cameraDistance);render();}
+ if(camera){setCamera(camera,cameraAngle,cameraDistance);render();}
 
-  updatePreviewCamera();
+ updatePreviewCamera();
 
 }
 
 function updateBallSize(){
 
-  for(const ball of balls){
+ for(const ball of balls){
 
-    ball.scale.setScalar(ballSize);
+  ball.scale.setScalar(ballSize);
 
-    ball.position.y=.52*ballSize+.04;
+  ball.position.y=.52*ballSize+.04;
 
-  }
+ }
 
-  render();updatePreviewBallSize();
+ render();updatePreviewBallSize();
 
 }
 
 function init3D(){
 
-  try{
+ try{
 
-    renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'default'});
+  renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'default'});
 
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
 
-    renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 
-    renderer.outputColorSpace=THREE.SRGBColorSpace;
+  renderer.outputColorSpace=THREE.SRGBColorSpace;
 
-    scene=new THREE.Scene();scene.background=new THREE.Color(0xb9d0db);
+  scene=new THREE.Scene();scene.background=new THREE.Color(0xb9d0db);
 
-    scene.fog=new THREE.Fog(0xb9d0db,26,65);
+  scene.fog=new THREE.Fog(0xb9d0db,35,100);
 
-    camera=new THREE.PerspectiveCamera(48,1,.1,100);
+  camera=new THREE.PerspectiveCamera(48,1,.1,150);
 
-    setCamera(camera,cameraAngle,cameraDistance);
+  setCamera(camera,cameraAngle,cameraDistance);
 
-    scene.add(new THREE.HemisphereLight(0xe8f7ff,0x293746,2));
+  scene.add(new THREE.HemisphereLight(0xe8f7ff,0x293746,2));
 
-    const sun=new THREE.DirectionalLight(0xffffff,2.6);
+  const sun=new THREE.DirectionalLight(0xffffff,2.6);
 
-    sun.position.set(-5,13,7);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);scene.add(sun);
+  sun.position.set(-5,13,7);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);scene.add(sun);
 
-    addTrack(scene);
+  addTrack(scene);
 
-    balls.push(makeBall(scene,-1,PLAYER_Z),makeBall(scene,1,PLAYER_Z));
+  balls.push(makeBall(scene,-1,PLAYER_Z),makeBall(scene,1,PLAYER_Z));
 
-    resize();updateBallSize();render();
+  resize();updateBallSize();render();
 
-  }catch(err){
+ }catch(err){
 
-    console.error(err);
+  console.error(err);
 
-    showError('3D起動エラー',(err?.stack||err?.message||String(err)));
+  showError('3D起動エラー',(err?.stack||err?.message||String(err)));
 
-  }
+ }
 
 }
 
 function resize(){
 
-  if(renderer&&camera){
+ if(renderer&&camera){
 
-    const w=Math.max(1,stage.clientWidth),h=Math.max(1,stage.clientHeight);
+  const w=Math.max(1,stage.clientWidth),h=Math.max(1,stage.clientHeight);
 
-    renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();render();
+  renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();render();
 
-  }
+ }
 
 }
 
@@ -680,45 +606,49 @@ function speed(){return baseSpeed+(level-1)*speedPerLevel;}
 
 function updateStats(){
 
-  $('score').textContent=score;$('level').textContent=level+' / '+maxLevel;
+ $('score').textContent=score;$('level').textContent=level+' / '+maxLevel;
 
-  $('next').textContent=level>=maxLevel?'MAX':50-score%50;
+ $('next').textContent=level>=maxLevel?'MAX':50-score%50;
 
 }
 
 function hold(side,on){
 
-  if(!running)return;
+ if(!running)return;
 
-  if(side==='left'){leftTarget=on?-3:-1;$('left').classList.toggle('pressed',on);}
+ if(side==='left'){leftTarget=on?-3:-1;$('left').classList.toggle('pressed',on);}
 
-  else{rightTarget=on?3:1;$('right').classList.toggle('pressed',on);}
+ else{rightTarget=on?3:1;$('right').classList.toggle('pressed',on);}
 
 }
 
-function spawn(side){
+/* groupは同時に出現した障害物をまとめるためのもの */
 
-  const choices=side===0?[0,1]:[2,3];
+function spawn(side,group){
 
-  const lane=choices[Math.floor(Math.random()*choices.length)];
+ const choices=side===0?[0,1]:[2,3];
 
-  const geometry=new THREE.BoxGeometry(1.48,1.45,.42);
+ const lane=choices[Math.floor(Math.random()*choices.length)];
 
-  const mesh=new THREE.Mesh(geometry,redMat);
+ const geometry=new THREE.BoxGeometry(1.48,1.45,.42);
 
-  mesh.position.set(LANE_X[lane],.76,SPAWN_Z);mesh.castShadow=true;mesh.receiveShadow=true;scene.add(mesh);
+ const mesh=new THREE.Mesh(geometry,redMat);
 
-  const edge=new THREE.LineSegments(new THREE.EdgesGeometry(geometry),new THREE.LineBasicMaterial({color:0x75201c}));
+ mesh.position.set(LANE_X[lane],.76,SPAWN_Z);mesh.castShadow=true;mesh.receiveShadow=true;scene.add(mesh);
 
-  mesh.add(edge);obstacles.push({side,lane,mesh,scored:false});
+ const edge=new THREE.LineSegments(new THREE.EdgesGeometry(geometry),new THREE.LineBasicMaterial({color:0x75201c}));
+
+ mesh.add(edge);
+
+ obstacles.push({side,lane,mesh,scored:false,group});
 
 }
 
 function disposeObstacle(o){
 
-  scene.remove(o.mesh);o.mesh.geometry.dispose();
+ scene.remove(o.mesh);o.mesh.geometry.dispose();
 
-  const edge=o.mesh.children[0];if(edge){edge.geometry.dispose();edge.material.dispose();}
+ const edge=o.mesh.children[0];if(edge){edge.geometry.dispose();edge.material.dispose();}
 
 }
 
@@ -726,27 +656,27 @@ function clearObstacles(){for(const o of obstacles)disposeObstacle(o);obstacles=
 
 function applyPreset(name){
 
-  preset=name;
+ preset=name;
 
-  if(name==='custom'){$('preset').value='custom';return;}
+ if(name==='custom'){$('preset').value='custom';return;}
 
-  const p=presets[name];if(!p)return;
+ const p=presets[name];if(!p)return;
 
-  spawnInterval=p.spawnInterval;ballSize=p.ballSize;maxLevel=p.maxLevel;
+ spawnInterval=p.spawnInterval;ballSize=p.ballSize;maxLevel=p.maxLevel;
 
-  baseSpeed=p.baseSpeed;speedPerLevel=p.speedPerLevel;spawnMode=p.spawnMode;
+ baseSpeed=p.baseSpeed;speedPerLevel=p.speedPerLevel;spawnMode=p.spawnMode;
 
-  $('spawnInterval').value=spawnInterval.toFixed(2);
+ $('spawnInterval').value=spawnInterval.toFixed(2);
 
-  $('ballSize').value=ballSize.toFixed(1);$('maxLevel').value=maxLevel;
+ $('ballSize').value=ballSize.toFixed(1);$('maxLevel').value=maxLevel;
 
-  $('frequencyValue').textContent=spawnInterval.toFixed(2);
+ $('frequencyValue').textContent=spawnInterval.toFixed(2);
 
-  $('ballSizeValue').textContent=ballSize.toFixed(1);
+ $('ballSizeValue').textContent=ballSize.toFixed(1);
 
-  $('maxLevelValue').textContent=maxLevel;
+ $('maxLevelValue').textContent=maxLevel;
 
-  updateBallSize();updateStats();updatePreviewValues();
+ updateBallSize();updateStats();updatePreviewValues();
 
 }
 
@@ -754,107 +684,147 @@ function markCustom(){if(preset!=='custom'){preset='custom';$('preset').value='c
 
 function start(){
 
-  if(!renderer||!scene||!camera)return;
+ if(!renderer||!scene||!camera)return;
 
-  cancelAnimationFrame(raf);clearObstacles();running=true;
+ cancelAnimationFrame(raf);clearObstacles();running=true;
 
-  score=0;level=1;easySide=0;
+ score=0;level=1;easySide=0;
 
-  leftTarget=leftX=-1;rightTarget=rightX=1;
+ leftTarget=leftX=-1;rightTarget=rightX=1;
 
-  balls[0].position.x=-1;balls[1].position.x=1;
+ balls[0].position.x=-1;balls[1].position.x=1;
 
-  updateBallSize();$('left').classList.remove('pressed');$('right').classList.remove('pressed');
+ updateBallSize();$('left').classList.remove('pressed');$('right').classList.remove('pressed');
 
-  lastSpawn=performance.now();previous=lastSpawn;updateStats();
+ lastSpawn=performance.now();previous=lastSpawn;updateStats();
 
-  message.classList.add('hidden');raf=requestAnimationFrame(loop);
+ message.classList.add('hidden');raf=requestAnimationFrame(loop);
 
 }
 
 function showGameOver(){
 
-  running=false;
+ running=false;
 
-  $('left').classList.remove('pressed');$('right').classList.remove('pressed');
+ $('left').classList.remove('pressed');$('right').classList.remove('pressed');
 
-  const names={easy:'EASY',normal:'NORMAL',hard:'HARD',custom:'CUSTOM'};
+ const names={easy:'EASY',normal:'NORMAL',hard:'HARD',custom:'CUSTOM'};
 
-  const info=[
+ const info=[
 
-    [t('difficulty'),names[preset]||'CUSTOM'],[t('scoreResult'),score+(language==='ja'?'点':'')],
+  [t('difficulty'),names[preset]||'CUSTOM'],[t('scoreResult'),score+(language==='ja'?'点':'')],
 
-    [t('reached'),level+' / '+maxLevel],[t('maxSetting'),maxLevel],
+  [t('reached'),level+' / '+maxLevel],[t('maxSetting'),maxLevel],
 
-    [t('intervalResult'),spawnInterval.toFixed(2)+t('seconds')],
+  [t('intervalResult'),spawnInterval.toFixed(2)+t('seconds')],
 
-    [t('ballResult'),ballSize.toFixed(1)+t('times')],
+  [t('ballResult'),ballSize.toFixed(1)+t('times')],
 
-    [t('angleResult'),cameraAngle+'°'],[t('distanceResult'),cameraDistance]
+  [t('angleResult'),cameraAngle+'°'],[t('distanceResult'),cameraDistance]
 
-  ];
+ ];
 
-  const grid=info.map(([label,value])=>`<div class="result-item"><small>${label}</small><strong>${value}</strong></div>`).join('');
+ const grid=info.map(([label,value])=>`<div class="result-item"><small>${label}</small><strong>${value}</strong></div>`).join('');
 
-  message.innerHTML=`<div class="box"><h2>${t('gameover')}</h2><p>${t('gameoverText')}</p><div class="result-info">${grid}</div><p style="margin-top:12px">${t('retry')}</p></div>`;
+ message.innerHTML=`<div class="box"><h2>${t('gameover')}</h2><p>${t('gameoverText')}</p><div class="result-info">${grid}</div><p style="margin-top:12px">${t('retry')}</p></div>`;
 
-  message.classList.remove('hidden');
+ message.classList.remove('hidden');
 
 }
 
 function spawnByMode(){
 
-  if(spawnMode==='easy'){spawn(easySide);easySide=1-easySide;}
+ if(spawnMode==='easy'){
 
-  else{spawn(0);spawn(1);}
+  const group={remaining:1,awarded:false};
+
+  spawn(easySide,group);easySide=1-easySide;
+
+ }else{
+
+  const group={remaining:2,awarded:false};
+
+  spawn(0,group);spawn(1,group);
+
+ }
 
 }
 
 function loop(now){
 
-  if(!running)return;
+ if(!running)return;
 
-  const dt=Math.min(.05,(now-previous)/1000);previous=now;
+ const dt=Math.min(.05,(now-previous)/1000);previous=now;
 
-  if(now-lastSpawn>=spawnInterval*1000){spawnByMode();lastSpawn=now;}
+ if(now-lastSpawn>=spawnInterval*1000){spawnByMode();lastSpawn=now;}
 
-  const moveRatio=Math.min(1,dt/.05);
+ /* 移動時間を0.05秒から0.04秒へ変更 */
 
-  leftX+=(leftTarget-leftX)*moveRatio;rightX+=(rightTarget-rightX)*moveRatio;
+ const moveRatio=Math.min(1,dt/.04);
 
-  balls[0].position.x=leftX;balls[1].position.x=rightX;
+ leftX+=(leftTarget-leftX)*moveRatio;
 
-  const obstacleMove=speed()*dt;
+ rightX+=(rightTarget-rightX)*moveRatio;
 
-  for(let i=obstacles.length-1;i>=0;i--){
+ balls[0].position.x=leftX;balls[1].position.x=rightX;
 
-    const o=obstacles[i];o.mesh.position.z+=obstacleMove;
+ const obstacleMove=speed()*dt;
 
-    const scale=1+Math.max(0,(o.mesh.position.z-SPAWN_Z)/31)*.16;
+ for(let i=obstacles.length-1;i>=0;i--){
 
-    o.mesh.scale.setScalar(scale);
+  const o=obstacles[i];o.mesh.position.z+=obstacleMove;
 
-    if(!o.scored&&o.mesh.position.z>=COLLISION_Z){
+  const scale=1+Math.max(0,(o.mesh.position.z-SPAWN_Z)/51)*.16;
 
-      o.scored=true;
+  o.mesh.scale.setScalar(scale);
 
-      const playerX=o.side===0?leftX:rightX;
+  if(!o.scored&&o.mesh.position.z>=COLLISION_Z){
 
-      const obstacleX=LANE_X[o.lane];
+   o.scored=true;
 
-      const collisionWidth=.74+(.52*ballSize);
+   const playerX=o.side===0?leftX:rightX;
 
-      if(Math.abs(playerX-obstacleX)<collisionWidth){showGameOver();render();return;}
+   const obstacleX=LANE_X[o.lane];
 
-      score++;level=Math.min(maxLevel,1+Math.floor(score/50));updateStats();
+   const collisionWidth=.74+(.52*ballSize);
+
+   if(Math.abs(playerX-obstacleX)<collisionWidth){
+
+    showGameOver();render();return;
+
+   }
+
+   /* 同じグループの障害物をすべて避けた時だけ+1点 */
+
+   if(!o.group.awarded){
+
+    o.group.remaining--;
+
+    if(o.group.remaining<=0){
+
+     o.group.awarded=true;
+
+     score++;
+
+     level=Math.min(maxLevel,1+Math.floor(score/50));
+
+     updateStats();
 
     }
 
-    if(o.mesh.position.z>=REMOVE_Z){disposeObstacle(o);obstacles.splice(i,1);}
+   }
 
   }
 
-  render();raf=requestAnimationFrame(loop);
+  if(o.mesh.position.z>=REMOVE_Z){
+
+   disposeObstacle(o);obstacles.splice(i,1);
+
+  }
+
+ }
+
+ render();raf=requestAnimationFrame(loop);
 
 }
 
@@ -868,287 +838,283 @@ let previewObstacles=[],previewRAF=0,previewTime=0,previewLast=0,previewSpawnAt=
 
 const previewSpeed=20;
 
-const previewSpawnZ=-25,previewCollisionZ=4.35,previewRemoveZ=12.5;
+const previewSpawnZ=-45,previewCollisionZ=4.35,previewRemoveZ=12.5;
 
 function previewPlayerLane(side,time){
 
-  const period=1.8;
+ const period=1.8;
 
-  const phase=(time%period)/period;
+ const phase=(time%period)/period;
 
-  const from=side===0?-1:1;
+ const from=side===0?-1:1;
 
-  const to=side===0?-3:3;
+ const to=side===0?-3:3;
 
-  const blend=Math.max(0,Math.min(1,(phase-.58)/.22));
+ const blend=Math.max(0,Math.min(1,(phase-.58)/.22));
 
-  const eased=blend*blend*(3-2*blend);
+ const eased=blend*blend*(3-2*blend);
 
-  return from+(to-from)*eased;
+ return from+(to-from)*eased;
 
 }
 
 function previewLaneAtImpact(side,impactTime){
 
-  const x=previewPlayerLane(side,impactTime);
+ const x=previewPlayerLane(side,impactTime);
 
-  return side===0?(x<-2?-1:0):(x>2?2:3);
+ return side===0?(x<-2?-1:0):(x>2?2:3);
 
 }
 
 function previewSpawnPair(){
 
-  for(const side of [0,1]){
+ for(const side of [0,1]){
 
-    const impactTime=previewTime+(previewCollisionZ-previewSpawnZ)/previewSpeed;
+  const impactTime=previewTime+(previewCollisionZ-previewSpawnZ)/previewSpeed;
 
-    const safeLane=previewLaneAtImpact(side,impactTime);
+  const safeLane=previewLaneAtImpact(side,impactTime);
 
-    const choices=side===0?[0,1]:[2,3];
+  const choices=side===0?[0,1]:[2,3];
 
-    const lane=choices.find(n=>n!==safeLane)??choices[0];
+  const lane=choices.find(n=>n!==safeLane)??choices[0];
 
-    const geometry=new THREE.BoxGeometry(1.48,1.45,.42);
+  const geometry=new THREE.BoxGeometry(1.48,1.45,.42);
 
-    const mesh=new THREE.Mesh(geometry,redMat);
+  const mesh=new THREE.Mesh(geometry,redMat);
 
-    mesh.position.set(LANE_X[lane],.76,previewSpawnZ);
+  mesh.position.set(LANE_X[lane],.76,previewSpawnZ);
 
-    mesh.castShadow=true;mesh.receiveShadow=true;previewScene.add(mesh);
+  mesh.castShadow=true;mesh.receiveShadow=true;previewScene.add(mesh);
 
-    const edge=new THREE.LineSegments(new THREE.EdgesGeometry(geometry),new THREE.LineBasicMaterial({color:0x75201c}));
+  const edge=new THREE.LineSegments(new THREE.EdgesGeometry(geometry),new THREE.LineBasicMaterial({color:0x75201c}));
 
-    mesh.add(edge);
+  mesh.add(edge);previewObstacles.push({mesh,lane});
 
-    previewObstacles.push({mesh,lane});
-
-  }
+ }
 
 }
 
 function previewResize(){
 
-  if(!previewRenderer||!previewCamera)return;
+ if(!previewRenderer||!previewCamera)return;
 
-  const el=$('previewGame'),w=Math.max(1,el.clientWidth),h=Math.max(1,el.clientHeight);
+ const el=$('previewGame'),w=Math.max(1,el.clientWidth),h=Math.max(1,el.clientHeight);
 
-  previewRenderer.setSize(w,h,false);previewCamera.aspect=w/h;previewCamera.updateProjectionMatrix();
+ previewRenderer.setSize(w,h,false);previewCamera.aspect=w/h;previewCamera.updateProjectionMatrix();
 
 }
 
 function updatePreviewCamera(){
 
-  if(previewCamera){setCamera(previewCamera,cameraAngle,cameraDistance);previewRender();}
+ if(previewCamera){setCamera(previewCamera,cameraAngle,cameraDistance);previewRender();}
 
-  updatePreviewValues();
+ updatePreviewValues();
 
 }
 
 function updatePreviewBallSize(){
 
-  for(const b of previewBalls){b.scale.setScalar(ballSize);b.position.y=.52*ballSize+.04;}
+ for(const b of previewBalls){b.scale.setScalar(ballSize);b.position.y=.52*ballSize+.04;}
 
-  previewRender();updatePreviewValues();
+ previewRender();updatePreviewValues();
 
 }
 
 function updatePreviewValues(){
 
-  $('previewAngle').textContent='ANGLE: '+cameraAngle+'°';
+ $('previewAngle').textContent='ANGLE: '+cameraAngle+'°';
 
-  $('previewDistance').textContent='DISTANCE: '+cameraDistance;
+ $('previewDistance').textContent='DISTANCE: '+cameraDistance;
 
-  $('previewBall').textContent='BALL: '+ballSize.toFixed(1)+'x';
+ $('previewBall').textContent='BALL: '+ballSize.toFixed(1)+'x';
 
 }
 
 function initPreview(){
 
-  try{
+ try{
 
-    const pc=$('previewGame');
+  const pc=$('previewGame');
 
-    previewRenderer=new THREE.WebGLRenderer({canvas:pc,antialias:true,alpha:false,powerPreference:'low-power'});
+  previewRenderer=new THREE.WebGLRenderer({canvas:pc,antialias:true,alpha:false,powerPreference:'low-power'});
 
-    previewRenderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));
+  previewRenderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));
 
-    previewRenderer.outputColorSpace=THREE.SRGBColorSpace;
+  previewRenderer.outputColorSpace=THREE.SRGBColorSpace;
 
-    previewScene=new THREE.Scene();
+  previewScene=new THREE.Scene();
 
-    previewScene.background=new THREE.Color(0xb9d0db);
+  previewScene.background=new THREE.Color(0xb9d0db);
 
-    previewScene.fog=new THREE.Fog(0xb9d0db,26,65);
+  previewScene.fog=new THREE.Fog(0xb9d0db,35,100);
 
-    previewCamera=new THREE.PerspectiveCamera(48,1,.1,100);
+  previewCamera=new THREE.PerspectiveCamera(48,1,.1,150);
 
-    setCamera(previewCamera,cameraAngle,cameraDistance);
+  setCamera(previewCamera,cameraAngle,cameraDistance);
 
-    previewScene.add(new THREE.HemisphereLight(0xe8f7ff,0x293746,2));
+  previewScene.add(new THREE.HemisphereLight(0xe8f7ff,0x293746,2));
 
-    const sun=new THREE.DirectionalLight(0xffffff,2.6);
+  const sun=new THREE.DirectionalLight(0xffffff,2.6);
 
-    sun.position.set(-5,13,7);previewScene.add(sun);
+  sun.position.set(-5,13,7);previewScene.add(sun);
 
-    addTrack(previewScene);
+  addTrack(previewScene);
 
-    previewBalls.push(makeBall(previewScene,-1,PLAYER_Z),makeBall(previewScene,1,PLAYER_Z));
+  previewBalls.push(makeBall(previewScene,-1,PLAYER_Z),makeBall(previewScene,1,PLAYER_Z));
 
-    previewResize();updatePreviewBallSize();
+  previewResize();updatePreviewBallSize();
 
-    if(window.ResizeObserver)new ResizeObserver(previewResize).observe(pc.parentElement);
+  if(window.ResizeObserver)new ResizeObserver(previewResize).observe(pc.parentElement);
 
-    else window.addEventListener('resize',previewResize);
+  else window.addEventListener('resize',previewResize);
 
-  }catch(err){console.error('Preview setup error:',err);}
+ }catch(err){console.error('Preview setup error:',err);}
 
 }
 
 function previewRender(){
 
-  if(previewRenderer&&previewScene&&previewCamera)previewRenderer.render(previewScene,previewCamera);
+ if(previewRenderer&&previewScene&&previewCamera)previewRenderer.render(previewScene,previewCamera);
 
 }
 
 function previewLoop(now){
 
-  if($('optionsScreen').classList.contains('hidden')){previewRAF=0;return;}
+ if($('optionsScreen').classList.contains('hidden')){previewRAF=0;return;}
 
-  if(!previewLast)previewLast=now;
+ if(!previewLast)previewLast=now;
 
-  const dt=Math.min(.05,(now-previewLast)/1000);previewLast=now;
+ const dt=Math.min(.05,(now-previewLast)/1000);previewLast=now;
 
-  previewTime+=dt;
+ previewTime+=dt;
 
-  const left=previewPlayerLane(0,previewTime);
+ const left=previewPlayerLane(0,previewTime);
 
-  const right=previewPlayerLane(1,previewTime);
+ const right=previewPlayerLane(1,previewTime);
 
-  previewBalls[0].position.x=left;
+ previewBalls[0].position.x=left;
 
-  previewBalls[1].position.x=right;
+ previewBalls[1].position.x=right;
 
-  if(previewTime>=previewSpawnAt){
+ if(previewTime>=previewSpawnAt){
 
-    previewSpawnPair();
+  previewSpawnPair();
 
-    previewSpawnAt=previewTime+Math.max(.35,spawnInterval);
+  previewSpawnAt=previewTime+Math.max(.35,spawnInterval);
 
-  }
+ }
 
-  for(let i=previewObstacles.length-1;i>=0;i--){
+ for(let i=previewObstacles.length-1;i>=0;i--){
 
-    const o=previewObstacles[i];
+  const o=previewObstacles[i];
 
-    o.mesh.position.z+=previewSpeed*dt;
+  o.mesh.position.z+=previewSpeed*dt;
 
-    const scale=1+Math.max(0,(o.mesh.position.z-previewSpawnZ)/31)*.16;
+  const scale=1+Math.max(0,(o.mesh.position.z-previewSpawnZ)/51)*.16;
 
-    o.mesh.scale.setScalar(scale);
+  o.mesh.scale.setScalar(scale);
 
-    if(o.mesh.position.z>=previewRemoveZ){
+  if(o.mesh.position.z>=previewRemoveZ){
 
-      previewScene.remove(o.mesh);o.mesh.geometry.dispose();
+   previewScene.remove(o.mesh);o.mesh.geometry.dispose();
 
-      const edge=o.mesh.children[0];
+   const edge=o.mesh.children[0];
 
-      if(edge){edge.geometry.dispose();edge.material.dispose();}
+   if(edge){edge.geometry.dispose();edge.material.dispose();}
 
-      previewObstacles.splice(i,1);
-
-    }
+   previewObstacles.splice(i,1);
 
   }
 
-  previewRender();
+ }
 
-  previewRAF=requestAnimationFrame(previewLoop);
+ previewRender();previewRAF=requestAnimationFrame(previewLoop);
 
 }
 
 function startPreview(){
 
-  if(!previewRenderer)return;
+ if(!previewRenderer)return;
 
-  cancelAnimationFrame(previewRAF);
+ cancelAnimationFrame(previewRAF);
 
-  previewTime=0;previewLast=0;previewSpawnAt=0;
+ previewTime=0;previewLast=0;previewSpawnAt=0;
 
-  for(const o of previewObstacles){
+ for(const o of previewObstacles){
 
-    previewScene.remove(o.mesh);o.mesh.geometry.dispose();
+  previewScene.remove(o.mesh);o.mesh.geometry.dispose();
 
-    const edge=o.mesh.children[0];if(edge){edge.geometry.dispose();edge.material.dispose();}
+  const edge=o.mesh.children[0];if(edge){edge.geometry.dispose();edge.material.dispose();}
 
-  }
+ }
 
-  previewObstacles=[];
+ previewObstacles=[];
 
-  previewResize();updatePreviewCamera();updatePreviewBallSize();
+ previewResize();updatePreviewCamera();updatePreviewBallSize();
 
-  previewRAF=requestAnimationFrame(previewLoop);
+ previewRAF=requestAnimationFrame(previewLoop);
 
 }
 
 function stopPreview(){
 
-  cancelAnimationFrame(previewRAF);previewRAF=0;previewLast=0;
+ cancelAnimationFrame(previewRAF);previewRAF=0;previewLast=0;
 
 }
 
 function openOptions(){
 
-  wasRunningBeforeOptions=running;
+ wasRunningBeforeOptions=running;
 
-  if(running){
+ if(running){
 
-    running=false;cancelAnimationFrame(raf);
+  running=false;cancelAnimationFrame(raf);
 
-    leftTarget=-1;rightTarget=1;
+  leftTarget=-1;rightTarget=1;
 
-    $('left').classList.remove('pressed');$('right').classList.remove('pressed');
+  $('left').classList.remove('pressed');$('right').classList.remove('pressed');
 
-  }
+ }
 
-  $('optionsScreen').classList.remove('hidden');
+ $('optionsScreen').classList.remove('hidden');
 
-  updatePreviewValues();startPreview();
+ updatePreviewValues();startPreview();
 
 }
 
 function closeOptions(){
 
-  stopPreview();
+ stopPreview();
 
-  $('optionsScreen').classList.add('hidden');
+ $('optionsScreen').classList.add('hidden');
 
-  if(wasRunningBeforeOptions){
+ if(wasRunningBeforeOptions){
 
-    running=true;previous=performance.now();lastSpawn=previous;
+  running=true;previous=performance.now();lastSpawn=previous;
 
-    raf=requestAnimationFrame(loop);
+  raf=requestAnimationFrame(loop);
 
-  }
+ }
 
-  wasRunningBeforeOptions=false;
+ wasRunningBeforeOptions=false;
 
 }
 
 function bindButton(id,side){
 
-  const el=$(id);
+ const el=$(id);
 
-  el.addEventListener('pointerdown',e=>{
+ el.addEventListener('pointerdown',e=>{
 
-    e.preventDefault();try{el.setPointerCapture(e.pointerId)}catch{}
+  e.preventDefault();try{el.setPointerCapture(e.pointerId)}catch{}
 
-    hold(side,true);
+  hold(side,true);
 
-  });
+ });
 
-  const release=()=>hold(side,false);
+ const release=()=>hold(side,false);
 
-  ['pointerup','pointercancel','lostpointercapture'].forEach(ev=>el.addEventListener(ev,release));
+ ['pointerup','pointercancel','lostpointercapture'].forEach(ev=>el.addEventListener(ev,release));
 
 }
 
@@ -1166,7 +1132,7 @@ $('applyOptions').addEventListener('click',closeOptions);
 
 $('language').addEventListener('change',()=>{
 
-  language=$('language').value;updateLanguage();
+ language=$('language').value;updateLanguage();
 
 });
 
@@ -1174,69 +1140,75 @@ $('preset').addEventListener('change',()=>applyPreset($('preset').value));
 
 $('spawnInterval').addEventListener('input',()=>{
 
-  spawnInterval=Number($('spawnInterval').value);
+ spawnInterval=Number($('spawnInterval').value);
 
-  $('frequencyValue').textContent=spawnInterval.toFixed(2);markCustom();
+ $('frequencyValue').textContent=spawnInterval.toFixed(2);markCustom();
 
 });
 
 $('ballSize').addEventListener('input',()=>{
 
-  ballSize=Number($('ballSize').value);
+ ballSize=Number($('ballSize').value);
 
-  $('ballSizeValue').textContent=ballSize.toFixed(1);
+ $('ballSizeValue').textContent=ballSize.toFixed(1);
 
-  updateBallSize();markCustom();
+ updateBallSize();markCustom();
 
 });
 
 $('maxLevel').addEventListener('input',()=>{
 
-  maxLevel=Number($('maxLevel').value);$('maxLevelValue').textContent=maxLevel;
+ maxLevel=Number($('maxLevel').value);$('maxLevelValue').textContent=maxLevel;
 
-  if(level>maxLevel)level=maxLevel;updateStats();markCustom();
+ if(level>maxLevel)level=maxLevel;updateStats();markCustom();
 
 });
 
 $('angle').addEventListener('input',()=>{
 
-  cameraAngle=Number($('angle').value);$('angleValue').textContent=cameraAngle;updateCamera();
+ cameraAngle=Number($('angle').value);$('angleValue').textContent=cameraAngle;updateCamera();
 
 });
 
 $('distance').addEventListener('input',()=>{
 
-  cameraDistance=Number($('distance').value);$('distanceValue').textContent=cameraDistance;updateCamera();
+ cameraDistance=Number($('distance').value);$('distanceValue').textContent=cameraDistance;updateCamera();
 
 });
 
 window.addEventListener('keydown',e=>{
 
-  if(e.repeat||!$('optionsScreen').classList.contains('hidden'))return;
+ if(e.repeat||!$('optionsScreen').classList.contains('hidden'))return;
 
-  const k=e.key.toLowerCase();
+ const k=e.key.toLowerCase();
 
-  if(k==='f'||k==='arrowleft'){e.preventDefault();hold('left',true);}
+ if(k==='f'||k==='arrowleft'){e.preventDefault();hold('left',true);}
 
-  if(k==='j'||k==='arrowright'){e.preventDefault();hold('right',true);}
+ if(k==='j'||k==='arrowright'){e.preventDefault();hold('right',true);}
 
-  if((e.key===' '||e.key==='enter')&&!running){e.preventDefault();start();}
+ if((e.key===' '||e.key==='enter')&&!running){e.preventDefault();start();}
 
 });
 
 window.addEventListener('keyup',e=>{
 
-  const k=e.key.toLowerCase();
+ const k=e.key.toLowerCase();
 
-  if(k==='f'||k==='arrowleft')hold('left',false);
+ if(k==='f'||k==='arrowleft')hold('left',false);
 
-  if(k==='j'||k==='arrowright')hold('right',false);
+ if(k==='j'||k==='arrowright')hold('right',false);
 
 });
 
 window.addEventListener('blur',()=>{
 
-  if(running){leftTarget=-1;rightTarget=1;$('left').classList.remove('pressed');$('right').classList.remove('pressed');}
+ if(running){
+
+  leftTarget=-1;rightTarget=1;
+
+  $('left').classList.remove('pressed');$('right').classList.remove('pressed');
+
+ }
 
 });
 
