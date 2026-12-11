@@ -36,9 +36,9 @@ header{height:28px;flex:none;display:flex;align-items:center;justify-content:spa
 
 .panel{min-height:0;flex:1;background:linear-gradient(180deg,#17283ced,#0d1929ed);border:1px solid var(--line);border-radius:17px;padding:clamp(7px,1.2vh,12px);box-shadow:0 16px 48px #0006;display:flex;flex-direction:column;gap:clamp(5px,.8vh,9px)}
 
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;flex:none}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;flex:none}
 
-.stat{background:#091522;border:1px solid #263c53;border-radius:10px;padding:4px;text-align:center}
+.stat{background:#091522;border:1px solid #263c53;border-radius:10px;padding:4px;text-align:center;min-width:0}
 
 .stat small{display:block;color:var(--muted);font-size:9px;letter-spacing:.1em}
 
@@ -104,9 +104,9 @@ button span{display:block;font-size:10px;color:#b3cada;font-weight:500;margin-to
 
 .preview-caption{position:absolute;right:8px;bottom:7px;padding:4px 8px;border-radius:5px;background:#071321bb;color:#e9f7ff;font-size:9px;pointer-events:none}
 
-.preview-live{position:absolute;left:8px;top:8px;padding:4px 8px;border-radius:5px;background:#b4232c;color:white;font-size:9px;font-weight:900;letter-spacing:.1em;pointer-events:none}
+.preview-live{position:absolute;left:8px;top:8px;padding:4px 8px;border-radius:5px;background:#087ea6;color:white;font-size:9px;font-weight:900;letter-spacing:.1em;pointer-events:none}
 
-.preview-values{display:flex;justify-content:space-around;gap:5px;margin-top:6px;color:#b7cadd;font-size:10px}
+.preview-values{display:flex;justify-content:space-around;gap:5px;margin-top:6px;color:#b7cadd;font-size:10px;flex-wrap:wrap}
 
 .option-section{margin-top:13px}
 
@@ -128,11 +128,13 @@ input[type=range]{width:100%;accent-color:#43c9f4;margin:0}
 
 .option-footer button{min-height:40px;flex:1;font-size:12px}
 
+#resetOptions{background:linear-gradient(180deg,#62404a,#3d2631);border-color:#80515e}
+
 @media(min-width:760px){.panel{padding:9px 13px;gap:7px}.stats,.controls,.actions{max-width:680px;width:100%;margin-left:auto;margin-right:auto}.hint{font-size:11px}}
 
 @media(max-height:700px){main{padding-top:4px;padding-bottom:4px;gap:4px}header{height:23px}.panel{padding:5px;gap:4px}.stat{padding:2px}.stat small{font-size:8px}button{min-height:34px}.actions button{min-height:29px}.options-box{padding:10px}.preview-wrap{height:155px}.option-section{margin-top:9px}}
 
-@media(max-width:380px){.option-grid{gap:5px}.setting{padding:7px}.preview-wrap{height:165px}}
+@media(max-width:380px){.option-grid{gap:5px}.setting{padding:7px}.preview-wrap{height:165px}.stats{gap:4px}.stat small{font-size:8px}}
 
 </style>
 
@@ -153,6 +155,8 @@ input[type=range]{width:100%;accent-color:#43c9f4;margin:0}
 <div class="stat"><small id="levelLabel">SPEED LEVEL</small><strong id="level">1 / 6</strong></div>
 
 <div class="stat"><small id="nextLabel">NEXT UP</small><strong id="next">50</strong></div>
+
+<div class="stat hidden" id="hardBestStat"><small id="hardBestLabel">HARD BEST</small><strong id="hardBest">0</strong></div>
 
 </div>
 
@@ -214,7 +218,13 @@ input[type=range]{width:100%;accent-color:#43c9f4;margin:0}
 
 <div class="preview-values">
 
-<span id="previewAngle">ANGLE: 28°</span><span id="previewDistance">DISTANCE: 23</span><span id="previewBall">BALL: 1.0x</span>
+<span id="previewAngle">ANGLE: 28°</span>
+
+<span id="previewDistance">DISTANCE: 23</span>
+
+<span id="previewBall">BALL: 1.0x</span>
+
+<span id="previewSpeed">SPEED: 1 / 6</span>
 
 </div>
 
@@ -246,6 +256,8 @@ input[type=range]{width:100%;accent-color:#43c9f4;margin:0}
 
 <div class="setting"><label for="ballSize"><span id="ballSizeLabel">BALL SIZE</span><strong><span id="ballSizeValue">1.0</span><span id="timesUnit">倍</span></strong></label><input id="ballSize" type="range" min="0.6" max="1.6" value="1.0" step="0.1"></div>
 
+<div class="setting"><label for="initialLevel"><span id="initialLevelLabel">INITIAL SPEED LEVEL</span><strong>LEVEL <span id="initialLevelValue">1</span></strong></label><input id="initialLevel" type="range" min="1" max="10" value="1" step="1"></div>
+
 <div class="setting"><label for="maxLevel"><span id="maxLevelLabel">MAX SPEED LEVEL</span><strong>LEVEL <span id="maxLevelValue">6</span></strong></label><input id="maxLevel" type="range" min="1" max="10" value="6" step="1"></div>
 
 </div>
@@ -266,7 +278,13 @@ input[type=range]{width:100%;accent-color:#43c9f4;margin:0}
 
 </div>
 
-<div class="option-footer"><button id="applyOptions">設定を保存して戻る</button></div>
+<div class="option-footer">
+
+<button id="resetOptions">設定リセット</button>
+
+<button id="applyOptions">設定を保存して戻る</button>
+
+</div>
 
 </div>
 
@@ -279,6 +297,10 @@ const $=id=>document.getElementById(id);
 const stage=$('game').parentElement;
 
 const message=$('message');
+
+const STORAGE_KEY='dotlab_reflex_four_settings_v2';
+
+const BEST_KEY='dotlab_reflex_four_hard_best_v1';
 
 function showError(title,detail){
 
@@ -324,17 +346,27 @@ const LANE_X=[-3,-1,1,3];
 
 let cameraAngle=28,cameraDistance=23;
 
-let spawnInterval=.30,ballSize=1.0,maxLevel=6,preset='normal',language='ja';
+let spawnInterval=.30,ballSize=1.0,maxLevel=6,initialLevel=1,preset='normal',language='ja';
 
 let baseSpeed=20,speedPerLevel=3.5,spawnMode='both';
 
+let hardBest=Number(localStorage.getItem(BEST_KEY)||0);
+
+const DEFAULTS={
+
+ language:'ja',preset:'normal',spawnInterval:.30,ballSize:1.0,
+
+ initialLevel:1,maxLevel:6,cameraAngle:28,cameraDistance:23
+
+};
+
 const presets={
 
- easy:{spawnInterval:.60,ballSize:1.2,maxLevel:4,baseSpeed:17,speedPerLevel:2.5,spawnMode:'easy'},
+ easy:{spawnInterval:.60,maxLevel:4,initialLevel:1,baseSpeed:17,speedPerLevel:2.5,spawnMode:'easy'},
 
- normal:{spawnInterval:.30,ballSize:1.0,maxLevel:6,baseSpeed:20,speedPerLevel:3.5,spawnMode:'both'},
+ normal:{spawnInterval:.30,maxLevel:6,initialLevel:1,baseSpeed:20,speedPerLevel:3.5,spawnMode:'both'},
 
- hard:{spawnInterval:.15,ballSize:.9,maxLevel:8,baseSpeed:24,speedPerLevel:4.5,spawnMode:'both'}
+ hard:{spawnInterval:.15,maxLevel:8,initialLevel:2,baseSpeed:24,speedPerLevel:4.5,spawnMode:'both'}
 
 };
 
@@ -342,7 +374,7 @@ const translations={
 
 ja:{
 
- score:'SCORE',level:'SPEED LEVEL',next:'NEXT UP',
+ score:'SCORE',level:'SPEED LEVEL',next:'NEXT UP',hardBest:'HARD最高記録',
 
  welcome:'4レーンの3D反射神経ゲーム。<br>F / J または左右ボタンで球を操作。<br>押している間は外側へ、離すと内側へ移動。<br><br>OPTIONSから設定を変更できます。',
 
@@ -356,19 +388,25 @@ ja:{
 
  basic:'基本設定',language:'言語',difficulty:'難易度',game:'ゲーム設定',
 
- frequency:'障害物の出現間隔',ball:'ボールの大きさ',max:'最大スピードレベル',
+ frequency:'障害物の出現間隔',ball:'ボールの大きさ',
+
+ initial:'初期スピードレベル',max:'最大スピードレベル',
 
  camera:'カメラ設定',angle:'カメラ角度',distance:'カメラ距離',
 
- seconds:'秒',times:'倍',apply:'設定を保存して戻る',
+ seconds:'秒',times:'倍',apply:'設定を保存して戻る',reset:'設定リセット',
 
  gameover:'GAME OVER',gameoverText:'ゲーム終了！今回のプレイ情報はこちらです。',
 
  scoreResult:'スコア',reached:'到達レベル',maxSetting:'最大レベル設定',
 
- intervalResult:'障害物の間隔',ballResult:'ボールの大きさ',angleResult:'カメラ角度',
+ intervalResult:'障害物の間隔',ballResult:'ボールの大きさ',
 
- distanceResult:'カメラ距離',retry:'リスタートして、もう一度挑戦しよう！',
+ angleResult:'カメラ角度',distanceResult:'カメラ距離',
+
+ bestResult:'HARD最高記録',newBest:'最高記録更新！',
+
+ retry:'リスタートして、もう一度挑戦しよう！',
 
  easy:'EASY — やさしい',normal:'NORMAL — 標準',hard:'HARD — 高難易度',custom:'CUSTOM — 自分で設定'
 
@@ -376,7 +414,7 @@ ja:{
 
 en:{
 
- score:'SCORE',level:'SPEED LEVEL',next:'NEXT UP',
+ score:'SCORE',level:'SPEED LEVEL',next:'NEXT UP',hardBest:'HARD BEST',
 
  welcome:'A 3D reflex game with four lanes.<br>Use F / J or the left and right buttons.<br>Hold to move outward, release to move inward.<br><br>Change your settings in OPTIONS.',
 
@@ -390,71 +428,91 @@ en:{
 
  basic:'BASIC SETTINGS',language:'LANGUAGE',difficulty:'DIFFICULTY',game:'GAME SETTINGS',
 
- frequency:'OBSTACLE FREQUENCY',ball:'BALL SIZE',max:'MAX SPEED LEVEL',
+ frequency:'OBSTACLE FREQUENCY',ball:'BALL SIZE',
+
+ initial:'INITIAL SPEED LEVEL',max:'MAX SPEED LEVEL',
 
  camera:'CAMERA SETTINGS',angle:'CAMERA ANGLE',distance:'CAMERA DISTANCE',
 
- seconds:' sec',times:'x',apply:'SAVE & RETURN',
+ seconds:' sec',times:'x',apply:'SAVE & RETURN',reset:'RESET SETTINGS',
 
  gameover:'GAME OVER',gameoverText:'Game over! Here are your results.',
 
  scoreResult:'Score',reached:'Reached level',maxSetting:'Maximum level',
 
- intervalResult:'Obstacle interval',ballResult:'Ball size',angleResult:'Camera angle',
+ intervalResult:'Obstacle interval',ballResult:'Ball size',
 
- distanceResult:'Camera distance',retry:'Try again and beat your score!',
+ angleResult:'Camera angle',distanceResult:'Camera distance',
+
+ bestResult:'HARD best score',newBest:'NEW BEST!',
+
+ retry:'Try again and beat your score!',
 
  easy:'EASY',normal:'NORMAL',hard:'HARD',custom:'CUSTOM'
 
-}};
+}
+
+};
 
 const t=key=>translations[language][key]??key;
 
-function updateLanguage(){
+function saveSettings(){
 
- document.documentElement.lang=language;
+ try{
 
- const map={
+  localStorage.setItem(STORAGE_KEY,JSON.stringify({
 
-  scoreLabel:'score',levelLabel:'level',nextLabel:'next',welcomeText:'welcome',
+   language,preset,spawnInterval,ballSize,initialLevel,maxLevel,cameraAngle,cameraDistance
 
-  leftText:'left',rightText:'right',start:'start',restart:'restart',
+  }));
 
-  optionsButton:'options',hint:'hint',optionsTitle:'optionsTitle',
-
-  closeOptions:'close',previewTitle:'preview',basicHeading:'basic',
-
-  languageLabel:'language',difficultyLabel:'difficulty',gameHeading:'game',
-
-  frequencyLabel:'frequency',ballSizeLabel:'ball',maxLevelLabel:'max',
-
-  cameraHeading:'camera',angleLabel:'angle',distanceLabel:'distance',
-
-  applyOptions:'apply'
-
- };
-
- for(const [id,key] of Object.entries(map)){
-
-  const el=$(id);
-
-  if(id==='welcomeText')el.innerHTML=t(key);
-
-  else el.textContent=t(key);
-
- }
-
- $('secondsUnit').textContent=t('seconds');
-
- $('timesUnit').textContent=t('times');
-
- const opts=$('preset').options;
-
- opts[0].textContent=t('easy');opts[1].textContent=t('normal');
-
- opts[2].textContent=t('hard');opts[3].textContent=t('custom');
+ }catch(e){console.warn('Settings could not be saved:',e);}
 
 }
+
+function loadSettings(){
+
+ try{
+
+  const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null');
+
+  if(!saved)return;
+
+  language=['ja','en'].includes(saved.language)?saved.language:DEFAULTS.language;
+
+  preset=['easy','normal','hard','custom'].includes(saved.preset)?saved.preset:DEFAULTS.preset;
+
+  spawnInterval=clamp(Number(saved.spawnInterval),.10,1);
+
+  ballSize=clamp(Number(saved.ballSize),.6,1.6);
+
+  initialLevel=Math.round(clamp(Number(saved.initialLevel),1,10));
+
+  maxLevel=Math.round(clamp(Number(saved.maxLevel),1,10));
+
+  if(initialLevel>maxLevel)initialLevel=maxLevel;
+
+  cameraAngle=Math.round(clamp(Number(saved.cameraAngle),10,60));
+
+  cameraDistance=Math.round(clamp(Number(saved.cameraDistance),12,38));
+
+  if(preset!=='custom'){
+
+   const p=presets[preset];
+
+   spawnInterval=p.spawnInterval;maxLevel=p.maxLevel;
+
+   initialLevel=p.initialLevel;baseSpeed=p.baseSpeed;
+
+   speedPerLevel=p.speedPerLevel;spawnMode=p.spawnMode;
+
+  }
+
+ }catch(e){console.warn('Saved settings could not be loaded:',e);}
+
+}
+
+function clamp(v,min,max){return Number.isFinite(v)?Math.max(min,Math.min(max,v)):min;}
 
 const mat=(color,roughness=.65,metalness=.05)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
 
@@ -606,9 +664,17 @@ function speed(){return baseSpeed+(level-1)*speedPerLevel;}
 
 function updateStats(){
 
- $('score').textContent=score;$('level').textContent=level+' / '+maxLevel;
+ $('score').textContent=score;
+
+ $('level').textContent=level+' / '+maxLevel;
 
  $('next').textContent=level>=maxLevel?'MAX':50-score%50;
+
+ $('hardBest').textContent=hardBest;
+
+ $('hardBestStat').classList.toggle('hidden',preset!=='hard');
+
+ updatePreviewValues();
 
 }
 
@@ -621,8 +687,6 @@ function hold(side,on){
  else{rightTarget=on?3:1;$('right').classList.toggle('pressed',on);}
 
 }
-
-/* groupは同時に出現した障害物をまとめるためのもの */
 
 function spawn(side,group){
 
@@ -658,29 +722,79 @@ function applyPreset(name){
 
  preset=name;
 
- if(name==='custom'){$('preset').value='custom';return;}
+ if(name==='custom'){$('preset').value='custom';saveSettings();updateStats();return;}
 
  const p=presets[name];if(!p)return;
 
- spawnInterval=p.spawnInterval;ballSize=p.ballSize;maxLevel=p.maxLevel;
+ /* 難易度変更ではボールサイズとカメラ設定を変更しない */
 
- baseSpeed=p.baseSpeed;speedPerLevel=p.speedPerLevel;spawnMode=p.spawnMode;
+ spawnInterval=p.spawnInterval;
+
+ maxLevel=p.maxLevel;
+
+ initialLevel=Math.min(p.initialLevel,maxLevel);
+
+ baseSpeed=p.baseSpeed;
+
+ speedPerLevel=p.speedPerLevel;
+
+ spawnMode=p.spawnMode;
+
+ $('preset').value=name;
 
  $('spawnInterval').value=spawnInterval.toFixed(2);
 
- $('ballSize').value=ballSize.toFixed(1);$('maxLevel').value=maxLevel;
+ $('initialLevel').value=initialLevel;
+
+ $('maxLevel').value=maxLevel;
+
+ $('frequencyValue').textContent=spawnInterval.toFixed(2);
+
+ $('initialLevelValue').textContent=initialLevel;
+
+ $('maxLevelValue').textContent=maxLevel;
+
+ updateStats();updatePreviewValues();saveSettings();
+
+}
+
+function markCustom(){
+
+ if(preset!=='custom'){preset='custom';$('preset').value='custom';}
+
+}
+
+function syncControls(){
+
+ $('language').value=language;
+
+ $('preset').value=preset;
+
+ $('spawnInterval').value=spawnInterval.toFixed(2);
+
+ $('ballSize').value=ballSize.toFixed(1);
+
+ $('initialLevel').value=initialLevel;
+
+ $('maxLevel').value=maxLevel;
+
+ $('angle').value=cameraAngle;
+
+ $('distance').value=cameraDistance;
 
  $('frequencyValue').textContent=spawnInterval.toFixed(2);
 
  $('ballSizeValue').textContent=ballSize.toFixed(1);
 
+ $('initialLevelValue').textContent=initialLevel;
+
  $('maxLevelValue').textContent=maxLevel;
 
- updateBallSize();updateStats();updatePreviewValues();
+ $('angleValue').textContent=cameraAngle;
+
+ $('distanceValue').textContent=cameraDistance;
 
 }
-
-function markCustom(){if(preset!=='custom'){preset='custom';$('preset').value='custom';}}
 
 function start(){
 
@@ -688,13 +802,15 @@ function start(){
 
  cancelAnimationFrame(raf);clearObstacles();running=true;
 
- score=0;level=1;easySide=0;
+ score=0;level=Math.min(initialLevel,maxLevel);easySide=0;
 
  leftTarget=leftX=-1;rightTarget=rightX=1;
 
  balls[0].position.x=-1;balls[1].position.x=1;
 
- updateBallSize();$('left').classList.remove('pressed');$('right').classList.remove('pressed');
+ updateBallSize();
+
+ $('left').classList.remove('pressed');$('right').classList.remove('pressed');
 
  lastSpawn=performance.now();previous=lastSpawn;updateStats();
 
@@ -708,25 +824,47 @@ function showGameOver(){
 
  $('left').classList.remove('pressed');$('right').classList.remove('pressed');
 
+ let newRecord=false;
+
+ if(preset==='hard'&&score>hardBest){
+
+  hardBest=score;newRecord=true;
+
+  try{localStorage.setItem(BEST_KEY,String(hardBest));}catch(e){}
+
+ }
+
+ updateStats();
+
  const names={easy:'EASY',normal:'NORMAL',hard:'HARD',custom:'CUSTOM'};
 
  const info=[
 
-  [t('difficulty'),names[preset]||'CUSTOM'],[t('scoreResult'),score+(language==='ja'?'点':'')],
+  [t('difficulty'),names[preset]||'CUSTOM'],
 
-  [t('reached'),level+' / '+maxLevel],[t('maxSetting'),maxLevel],
+  [t('scoreResult'),score+(language==='ja'?'点':'')],
+
+  [t('reached'),level+' / '+maxLevel],
+
+  [t('maxSetting'),maxLevel],
 
   [t('intervalResult'),spawnInterval.toFixed(2)+t('seconds')],
 
   [t('ballResult'),ballSize.toFixed(1)+t('times')],
 
-  [t('angleResult'),cameraAngle+'°'],[t('distanceResult'),cameraDistance]
+  [t('angleResult'),cameraAngle+'°'],
+
+  [t('distanceResult'),cameraDistance]
 
  ];
 
+ if(preset==='hard')info.push([t('bestResult'),hardBest+(language==='ja'?'点':'')]);
+
  const grid=info.map(([label,value])=>`<div class="result-item"><small>${label}</small><strong>${value}</strong></div>`).join('');
 
- message.innerHTML=`<div class="box"><h2>${t('gameover')}</h2><p>${t('gameoverText')}</p><div class="result-info">${grid}</div><p style="margin-top:12px">${t('retry')}</p></div>`;
+ const recordText=newRecord?`<p style="color:#70ddff;font-weight:900;margin-top:8px">${t('newBest')}</p>`:'';
+
+ message.innerHTML=`<div class="box"><h2>${t('gameover')}</h2><p>${t('gameoverText')}</p>${recordText}<div class="result-info">${grid}</div><p style="margin-top:12px">${t('retry')}</p></div>`;
 
  message.classList.remove('hidden');
 
@@ -758,7 +896,7 @@ function loop(now){
 
  if(now-lastSpawn>=spawnInterval*1000){spawnByMode();lastSpawn=now;}
 
- /* 移動時間を0.05秒から0.04秒へ変更 */
+ /* ボールの移動時間は0.04秒 */
 
  const moveRatio=Math.min(1,dt/.04);
 
@@ -766,7 +904,9 @@ function loop(now){
 
  rightX+=(rightTarget-rightX)*moveRatio;
 
- balls[0].position.x=leftX;balls[1].position.x=rightX;
+ balls[0].position.x=leftX;
+
+ balls[1].position.x=rightX;
 
  const obstacleMove=speed()*dt;
 
@@ -786,15 +926,15 @@ function loop(now){
 
    const obstacleX=LANE_X[o.lane];
 
-   const collisionWidth=.74+(.52*ballSize);
+   /* 難易度・表示サイズに関係なく、全モード共通の当たり判定 */
+
+   const collisionWidth=1.26;
 
    if(Math.abs(playerX-obstacleX)<collisionWidth){
 
     showGameOver();render();return;
 
    }
-
-   /* 同じグループの障害物をすべて避けた時だけ+1点 */
 
    if(!o.group.awarded){
 
@@ -806,7 +946,7 @@ function loop(now){
 
      score++;
 
-     level=Math.min(maxLevel,1+Math.floor(score/50));
+     level=Math.min(maxLevel,initialLevel+Math.floor(score/50));
 
      updateStats();
 
@@ -830,19 +970,33 @@ function loop(now){
 
 function render(){if(renderer&&scene&&camera)renderer.render(scene,camera);}
 
-/* LIVE 3D OPTIONS PREVIEW */
+/* OPTIONSの3Dプレビュー */
 
 let previewRenderer,previewScene,previewCamera,previewBalls=[];
 
 let previewObstacles=[],previewRAF=0,previewTime=0,previewLast=0,previewSpawnAt=0;
 
-const previewSpeed=20;
+let previewLevel=1,previewScore=0,previewEasySide=0;
 
-const previewSpawnZ=-45,previewCollisionZ=4.35,previewRemoveZ=12.5;
+let previewLeftX=-1,previewRightX=1;
+
+let previewLeftTarget=-1,previewRightTarget=1;
+
+let previewLastSpawn=0;
+
+function previewSpeed(){
+
+ return baseSpeed+(previewLevel-1)*speedPerLevel;
+
+}
+
+/* プレビュー用のプレイヤー移動。
+
+   実際のゲームと同じ内側・外側の位置を使う。 */
 
 function previewPlayerLane(side,time){
 
- const period=1.8;
+ const period=2.4;
 
  const phase=(time%period)/period;
 
@@ -850,47 +1004,111 @@ function previewPlayerLane(side,time){
 
  const to=side===0?-3:3;
 
- const blend=Math.max(0,Math.min(1,(phase-.58)/.22));
+ const transitionStart=.43;
+
+ const transitionEnd=.48;
+
+ const blend=clamp((phase-transitionStart)/(transitionEnd-transitionStart),0,1);
 
  const eased=blend*blend*(3-2*blend);
 
- return from+(to-from)*eased;
+ const returnStart=.93;
+
+ const returnEnd=.98;
+
+ const returnBlend=clamp((phase-returnStart)/(returnEnd-returnStart),0,1);
+
+ const returnEased=returnBlend*returnBlend*(3-2*returnBlend);
+
+ const outward=from+(to-from)*eased;
+
+ return outward+(from-outward)*returnEased;
 
 }
 
-function previewLaneAtImpact(side,impactTime){
+function previewSafeLane(side,impactTime){
 
  const x=previewPlayerLane(side,impactTime);
 
- return side===0?(x<-2?-1:0):(x>2?2:3);
+ const choices=side===0?[0,1]:[2,3];
+
+ const safe=choices.filter(index=>Math.abs(x-LANE_X[index])>=1.26);
+
+ if(safe.length){
+
+  return safe[Math.floor(Math.random()*safe.length)];
+
+ }
+
+ /* 移動の途中に衝突地点へ到達する場合は、外側・内側のうち
+
+    プレイヤーから遠い方のレーンを選ぶ。 */
+
+ return choices.reduce((best,index)=>
+
+  Math.abs(x-LANE_X[index])>Math.abs(x-LANE_X[best])?index:best,choices[0]);
 
 }
 
-function previewSpawnPair(){
+function previewSpawn(side,group){
 
- for(const side of [0,1]){
+ const impactTime=previewTime+(COLLISION_Z-SPAWN_Z)/previewSpeed();
 
-  const impactTime=previewTime+(previewCollisionZ-previewSpawnZ)/previewSpeed;
+ const safeLane=previewSafeLane(side,impactTime);
 
-  const safeLane=previewLaneAtImpact(side,impactTime);
+ const choices=side===0?[0,1]:[2,3];
 
-  const choices=side===0?[0,1]:[2,3];
+ const lane=choices.find(index=>index!==safeLane)??choices[0];
 
-  const lane=choices.find(n=>n!==safeLane)??choices[0];
+ const geometry=new THREE.BoxGeometry(1.48,1.45,.42);
 
-  const geometry=new THREE.BoxGeometry(1.48,1.45,.42);
+ const mesh=new THREE.Mesh(geometry,redMat);
 
-  const mesh=new THREE.Mesh(geometry,redMat);
+ mesh.position.set(LANE_X[lane],.76,SPAWN_Z);
 
-  mesh.position.set(LANE_X[lane],.76,previewSpawnZ);
+ mesh.castShadow=true;mesh.receiveShadow=true;previewScene.add(mesh);
 
-  mesh.castShadow=true;mesh.receiveShadow=true;previewScene.add(mesh);
+ const edge=new THREE.LineSegments(new THREE.EdgesGeometry(geometry),new THREE.LineBasicMaterial({color:0x75201c}));
 
-  const edge=new THREE.LineSegments(new THREE.EdgesGeometry(geometry),new THREE.LineBasicMaterial({color:0x75201c}));
+ mesh.add(edge);
 
-  mesh.add(edge);previewObstacles.push({mesh,lane});
+ previewObstacles.push({mesh,lane,side,scored:false,group});
+
+}
+
+function previewSpawnByMode(){
+
+ if(spawnMode==='easy'){
+
+  const group={remaining:1,awarded:false};
+
+  previewSpawn(previewEasySide,group);
+
+  previewEasySide=1-previewEasySide;
+
+ }else{
+
+  const group={remaining:2,awarded:false};
+
+  previewSpawn(0,group);previewSpawn(1,group);
 
  }
+
+}
+
+function clearPreviewObstacles(){
+
+ for(const o of previewObstacles){
+
+  previewScene.remove(o.mesh);o.mesh.geometry.dispose();
+
+  const edge=o.mesh.children[0];
+
+  if(edge){edge.geometry.dispose();edge.material.dispose();}
+
+ }
+
+ previewObstacles=[];
 
 }
 
@@ -900,7 +1118,9 @@ function previewResize(){
 
  const el=$('previewGame'),w=Math.max(1,el.clientWidth),h=Math.max(1,el.clientHeight);
 
- previewRenderer.setSize(w,h,false);previewCamera.aspect=w/h;previewCamera.updateProjectionMatrix();
+ previewRenderer.setSize(w,h,false);
+
+ previewCamera.aspect=w/h;previewCamera.updateProjectionMatrix();
 
 }
 
@@ -914,7 +1134,13 @@ function updatePreviewCamera(){
 
 function updatePreviewBallSize(){
 
- for(const b of previewBalls){b.scale.setScalar(ballSize);b.position.y=.52*ballSize+.04;}
+ for(const b of previewBalls){
+
+  b.scale.setScalar(ballSize);
+
+  b.position.y=.52*ballSize+.04;
+
+ }
 
  previewRender();updatePreviewValues();
 
@@ -927,6 +1153,8 @@ function updatePreviewValues(){
  $('previewDistance').textContent='DISTANCE: '+cameraDistance;
 
  $('previewBall').textContent='BALL: '+ballSize.toFixed(1)+'x';
+
+ $('previewSpeed').textContent='SPEED: '+initialLevel+' / '+maxLevel;
 
 }
 
@@ -984,37 +1212,103 @@ function previewLoop(now){
 
  if(!previewLast)previewLast=now;
 
- const dt=Math.min(.05,(now-previewLast)/1000);previewLast=now;
+ const dt=Math.min(.05,(now-previewLast)/1000);
+
+ previewLast=now;
 
  previewTime+=dt;
 
- const left=previewPlayerLane(0,previewTime);
+ /* 実際のゲームと同じ0.04秒の移動処理 */
 
- const right=previewPlayerLane(1,previewTime);
+ const moveRatio=Math.min(1,dt/.04);
 
- previewBalls[0].position.x=left;
+ const plannedLeft=previewPlayerLane(0,previewTime);
 
- previewBalls[1].position.x=right;
+ const plannedRight=previewPlayerLane(1,previewTime);
 
- if(previewTime>=previewSpawnAt){
+ previewLeftTarget=plannedLeft;
 
-  previewSpawnPair();
+ previewRightTarget=plannedRight;
 
-  previewSpawnAt=previewTime+Math.max(.35,spawnInterval);
+ previewLeftX+=(previewLeftTarget-previewLeftX)*moveRatio;
+
+ previewRightX+=(previewRightTarget-previewRightX)*moveRatio;
+
+ previewBalls[0].position.x=previewLeftX;
+
+ previewBalls[1].position.x=previewRightX;
+
+ if(previewTime-previewLastSpawn>=spawnInterval){
+
+  previewSpawnByMode();
+
+  previewLastSpawn=previewTime;
 
  }
+
+ const move=previewSpeed()*dt;
 
  for(let i=previewObstacles.length-1;i>=0;i--){
 
   const o=previewObstacles[i];
 
-  o.mesh.position.z+=previewSpeed*dt;
+  o.mesh.position.z+=move;
 
-  const scale=1+Math.max(0,(o.mesh.position.z-previewSpawnZ)/51)*.16;
+  const scale=1+Math.max(0,(o.mesh.position.z-SPAWN_Z)/51)*.16;
 
   o.mesh.scale.setScalar(scale);
 
-  if(o.mesh.position.z>=previewRemoveZ){
+  if(!o.scored&&o.mesh.position.z>=COLLISION_Z){
+
+   o.scored=true;
+
+   const playerX=o.side===0?previewLeftX:previewRightX;
+
+   const obstacleX=LANE_X[o.lane];
+
+   /* プレビューでも本編と同じ衝突判定を確認。
+
+      もし危険な位置なら、衝突地点に来る前に回避側へ移動する。 */
+
+   if(Math.abs(playerX-obstacleX)<1.26){
+
+    const safeX=o.side===0?(o.lane===0?-1:-3):(o.lane===2?3:1);
+
+    if(o.side===0){
+
+     previewLeftX=safeX;previewLeftTarget=safeX;
+
+     previewBalls[0].position.x=safeX;
+
+    }else{
+
+     previewRightX=safeX;previewRightTarget=safeX;
+
+     previewBalls[1].position.x=safeX;
+
+    }
+
+   }
+
+   if(!o.group.awarded){
+
+    o.group.remaining--;
+
+    if(o.group.remaining<=0){
+
+     o.group.awarded=true;
+
+     previewScore++;
+
+     previewLevel=Math.min(maxLevel,initialLevel+Math.floor(previewScore/50));
+
+    }
+
+   }
+
+  }
+
+  if(o.mesh.position.z>=REMOVE_Z){
 
    previewScene.remove(o.mesh);o.mesh.geometry.dispose();
 
@@ -1028,7 +1322,9 @@ function previewLoop(now){
 
  }
 
- previewRender();previewRAF=requestAnimationFrame(previewLoop);
+ previewRender();
+
+ previewRAF=requestAnimationFrame(previewLoop);
 
 }
 
@@ -1038,17 +1334,17 @@ function startPreview(){
 
  cancelAnimationFrame(previewRAF);
 
- previewTime=0;previewLast=0;previewSpawnAt=0;
+ clearPreviewObstacles();
 
- for(const o of previewObstacles){
+ previewTime=0;previewLast=0;previewLastSpawn=0;
 
-  previewScene.remove(o.mesh);o.mesh.geometry.dispose();
+ previewScore=0;previewLevel=initialLevel;previewEasySide=0;
 
-  const edge=o.mesh.children[0];if(edge){edge.geometry.dispose();edge.material.dispose();}
+ previewLeftX=-1;previewRightX=1;
 
- }
+ previewLeftTarget=-1;previewRightTarget=1;
 
- previewObstacles=[];
+ previewBalls[0].position.x=-1;previewBalls[1].position.x=1;
 
  previewResize();updatePreviewCamera();updatePreviewBallSize();
 
@@ -1088,6 +1384,8 @@ function closeOptions(){
 
  $('optionsScreen').classList.add('hidden');
 
+ saveSettings();
+
  if(wasRunningBeforeOptions){
 
   running=true;previous=performance.now();lastSpawn=previous;
@@ -1097,6 +1395,94 @@ function closeOptions(){
  }
 
  wasRunningBeforeOptions=false;
+
+}
+
+function updateLanguage(){
+
+ document.documentElement.lang=language;
+
+ const map={
+
+  scoreLabel:'score',levelLabel:'level',nextLabel:'next',hardBestLabel:'hardBest',
+
+  welcomeText:'welcome',leftText:'left',rightText:'right',start:'start',
+
+  restart:'restart',optionsButton:'options',hint:'hint',optionsTitle:'optionsTitle',
+
+  closeOptions:'close',previewTitle:'preview',basicHeading:'basic',
+
+  languageLabel:'language',difficultyLabel:'difficulty',gameHeading:'game',
+
+  frequencyLabel:'frequency',ballSizeLabel:'ball',initialLevelLabel:'initial',
+
+  maxLevelLabel:'max',cameraHeading:'camera',angleLabel:'angle',
+
+  distanceLabel:'distance',applyOptions:'apply',resetOptions:'reset'
+
+ };
+
+ for(const [id,key] of Object.entries(map)){
+
+  const el=$(id);
+
+  if(id==='welcomeText')el.innerHTML=t(key);
+
+  else el.textContent=t(key);
+
+ }
+
+ $('secondsUnit').textContent=t('seconds');
+
+ $('timesUnit').textContent=t('times');
+
+ const opts=$('preset').options;
+
+ opts[0].textContent=t('easy');opts[1].textContent=t('normal');
+
+ opts[2].textContent=t('hard');opts[3].textContent=t('custom');
+
+}
+
+function resetSettings(){
+
+ language=DEFAULTS.language;
+
+ preset=DEFAULTS.preset;
+
+ spawnInterval=DEFAULTS.spawnInterval;
+
+ ballSize=DEFAULTS.ballSize;
+
+ initialLevel=DEFAULTS.initialLevel;
+
+ maxLevel=DEFAULTS.maxLevel;
+
+ cameraAngle=DEFAULTS.cameraAngle;
+
+ cameraDistance=DEFAULTS.cameraDistance;
+
+ baseSpeed=presets.normal.baseSpeed;
+
+ speedPerLevel=presets.normal.speedPerLevel;
+
+ spawnMode=presets.normal.spawnMode;
+
+ syncControls();
+
+ updateLanguage();
+
+ updateCamera();
+
+ updateBallSize();
+
+ updateStats();
+
+ updatePreviewValues();
+
+ saveSettings();
+
+ startPreview();
 
 }
 
@@ -1118,7 +1504,9 @@ function bindButton(id,side){
 
 }
 
-bindButton('left','left');bindButton('right','right');
+bindButton('left','left');
+
+bindButton('right','right');
 
 $('start').addEventListener('click',start);
 
@@ -1130,19 +1518,35 @@ $('closeOptions').addEventListener('click',closeOptions);
 
 $('applyOptions').addEventListener('click',closeOptions);
 
+$('resetOptions').addEventListener('click',resetSettings);
+
 $('language').addEventListener('change',()=>{
 
- language=$('language').value;updateLanguage();
+ language=$('language').value;
+
+ updateLanguage();saveSettings();
 
 });
 
-$('preset').addEventListener('change',()=>applyPreset($('preset').value));
+$('preset').addEventListener('change',()=>{
+
+ applyPreset($('preset').value);
+
+ syncControls();
+
+ updateBallSize();
+
+ updateCamera();
+
+});
 
 $('spawnInterval').addEventListener('input',()=>{
 
  spawnInterval=Number($('spawnInterval').value);
 
- $('frequencyValue').textContent=spawnInterval.toFixed(2);markCustom();
+ $('frequencyValue').textContent=spawnInterval.toFixed(2);
+
+ markCustom();saveSettings();updatePreviewValues();
 
 });
 
@@ -1152,27 +1556,69 @@ $('ballSize').addEventListener('input',()=>{
 
  $('ballSizeValue').textContent=ballSize.toFixed(1);
 
- updateBallSize();markCustom();
+ updateBallSize();markCustom();saveSettings();
+
+});
+
+$('initialLevel').addEventListener('input',()=>{
+
+ initialLevel=Number($('initialLevel').value);
+
+ if(initialLevel>maxLevel){
+
+  maxLevel=initialLevel;
+
+  $('maxLevel').value=maxLevel;
+
+  $('maxLevelValue').textContent=maxLevel;
+
+ }
+
+ $('initialLevelValue').textContent=initialLevel;
+
+ markCustom();saveSettings();updateStats();
 
 });
 
 $('maxLevel').addEventListener('input',()=>{
 
- maxLevel=Number($('maxLevel').value);$('maxLevelValue').textContent=maxLevel;
+ maxLevel=Number($('maxLevel').value);
 
- if(level>maxLevel)level=maxLevel;updateStats();markCustom();
+ if(initialLevel>maxLevel){
+
+  initialLevel=maxLevel;
+
+  $('initialLevel').value=initialLevel;
+
+  $('initialLevelValue').textContent=initialLevel;
+
+ }
+
+ $('maxLevelValue').textContent=maxLevel;
+
+ if(level>maxLevel)level=maxLevel;
+
+ updateStats();markCustom();saveSettings();
 
 });
 
 $('angle').addEventListener('input',()=>{
 
- cameraAngle=Number($('angle').value);$('angleValue').textContent=cameraAngle;updateCamera();
+ cameraAngle=Number($('angle').value);
+
+ $('angleValue').textContent=cameraAngle;
+
+ updateCamera();saveSettings();
 
 });
 
 $('distance').addEventListener('input',()=>{
 
- cameraDistance=Number($('distance').value);$('distanceValue').textContent=cameraDistance;updateCamera();
+ cameraDistance=Number($('distance').value);
+
+ $('distanceValue').textContent=cameraDistance;
+
+ updateCamera();saveSettings();
 
 });
 
@@ -1212,15 +1658,11 @@ window.addEventListener('blur',()=>{
 
 });
 
-/* INITIAL SETTINGS */
+/* 初期化：保存済みの設定を先に読み込む */
 
-$('language').value=language;
+loadSettings();
 
-applyPreset('normal');
-
-$('angleValue').textContent=cameraAngle;
-
-$('distanceValue').textContent=cameraDistance;
+syncControls();
 
 updateLanguage();
 
@@ -1228,7 +1670,13 @@ init3D();
 
 initPreview();
 
+updateCamera();
+
+updateBallSize();
+
 updateStats();
+
+saveSettings();
 
 })();
 
